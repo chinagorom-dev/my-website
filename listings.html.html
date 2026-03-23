@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>HouseLink — All Properties</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<script src="houselink-state.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --g950:#061A0E;--g900:#0C3320;--g800:#145230;--g700:#1D7245;--g600:#278C55;--g500:#36A86A;
+  --g200:#A8DFC0;--g100:#D4F0E2;--g50:#EEF9F4;
+  --gold:#C9963A;--goldLt:#FEF3C7;
+  --cream:#FAF8F4;--white:#FFFFFF;
+  --ink:#0F1A14;--ink2:#2D3B32;--ink3:#556B5C;--ink4:#8FA494;--ink5:#B8C9BB;
+  --border:rgba(0,0,0,0.07);--borderM:rgba(0,0,0,0.13);--borderD:rgba(0,0,0,0.2);
+  --shadow-sm:0 1px 4px rgba(0,0,0,0.06);
+  --shadow:0 4px 20px rgba(0,0,0,0.09);
+  --shadow-lg:0 16px 48px rgba(0,0,0,0.14);
+  --r:14px;--rsm:8px;--rxl:20px;
+}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideRight{from{opacity:0;transform:translateX(32px)}to{opacity:1;transform:translateX(0)}}
+@keyframes slideDown{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(39,140,85,0.4)}70%{box-shadow:0 0 0 10px rgba(39,140,85,0)}}
+@keyframes heartPop{0%{transform:scale(1)}40%{transform:scale(1.45)}100%{transform:scale(1)}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes countUp{from{opacity:0;transform:scale(0.85)}to{opacity:1;transform:scale(1)}}
+
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;background:var(--cream);color:var(--ink);min-height:100vh;overflow-x:hidden}
+
+/* ────────── NAV ────────── */
+.nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(250,248,244,0.94);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  height:66px;padding:0 5%;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:box-shadow .3s;
+}
+.nav.scrolled{box-shadow:var(--shadow-sm)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;cursor:pointer}
+.logo-mark{width:34px;height:34px;background:var(--g800);border-radius:9px;display:flex;align-items:center;justify-content:center}
+.logo-mark svg{width:19px;height:19px;fill:white}
+.logo-word{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:600;color:var(--ink)}
+.logo-word em{color:var(--gold);font-style:italic}
+.nav-right{display:flex;align-items:center;gap:10px}
+.btn-nav{padding:8px 18px;font-size:13px;border-radius:var(--rsm);cursor:pointer;font-family:'Outfit',sans-serif;transition:all .2s;border:1px solid var(--borderM);background:transparent;color:var(--ink2)}
+.btn-nav:hover{border-color:var(--g600);color:var(--g700)}
+.btn-nav-cta{padding:9px 20px;font-size:13px;font-weight:500;background:var(--g800);color:white;border:none;border-radius:var(--rsm);cursor:pointer;font-family:'Outfit',sans-serif;transition:all .2s}
+.btn-nav-cta:hover{background:var(--g700)}
+.save-count-pill{display:flex;align-items:center;gap:5px;padding:7px 13px;background:var(--g50);border:1px solid var(--g100);border-radius:var(--rsm);font-size:12px;font-weight:500;color:var(--g700);cursor:pointer;transition:all .2s}
+.save-count-pill:hover{background:var(--g100)}
+.sc-num{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:600;line-height:1}
+
+/* ────────── PAGE HERO ────────── */
+.page-hero{
+  background:var(--g950);padding:52px 5% 40px;
+  position:relative;overflow:hidden;
+}
+.ph-bg{position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 15% 50%,rgba(39,140,85,0.22) 0%,transparent 60%),radial-gradient(ellipse 50% 80% at 90% 70%,rgba(12,51,32,0.5) 0%,transparent 60%)}
+.ph-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.025) 1px,transparent 1px);background-size:52px 52px}
+.ph-inner{position:relative;z-index:2;max-width:760px}
+.ph-breadcrumb{display:flex;align-items:center;gap:6px;font-size:12px;color:rgba(255,255,255,0.4);margin-bottom:18px}
+.ph-breadcrumb a{color:rgba(255,255,255,0.4);text-decoration:none;transition:color .2s}
+.ph-breadcrumb a:hover{color:rgba(255,255,255,0.7)}
+.ph-breadcrumb span{color:rgba(255,255,255,0.2)}
+.ph-eyebrow{font-size:11px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--g200);margin-bottom:12px;display:flex;align-items:center;gap:7px}
+.ph-dot{width:5px;height:5px;border-radius:50%;background:var(--g500);animation:pulse 2s infinite}
+.ph-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:300;color:white;line-height:1.12;margin-bottom:10px}
+.ph-title strong{font-weight:600;font-style:italic;color:var(--gold)}
+.ph-sub{font-size:14px;font-weight:300;color:rgba(255,255,255,0.52);margin-bottom:28px;line-height:1.7}
+.ph-stats{display:flex;gap:28px;flex-wrap:wrap}
+.ph-stat{display:flex;align-items:baseline;gap:6px}
+.ph-stat-val{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:white;animation:countUp .5s ease both}
+.ph-stat-lbl{font-size:11px;color:rgba(255,255,255,0.4)}
+.ph-stat-div{width:1px;background:rgba(255,255,255,0.1);height:24px;align-self:center}
+
+/* ────────── SEARCH + FILTER BAR ────────── */
+.filter-bar{
+  background:white;border-bottom:1px solid var(--border);
+  padding:14px 5%;position:sticky;top:66px;z-index:90;
+}
+.filter-row1{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.search-inp-wrap{
+  flex:1;min-width:220px;
+  display:flex;align-items:center;gap:9px;
+  padding:9px 14px;background:var(--cream);
+  border:1.5px solid var(--borderM);border-radius:var(--rsm);
+  transition:border-color .2s;
+}
+.search-inp-wrap:focus-within{border-color:var(--g600);background:white}
+.search-inp-wrap input{flex:1;border:none;outline:none;font-size:14px;font-family:'Outfit',sans-serif;color:var(--ink);background:transparent}
+.search-inp-wrap input::placeholder{color:var(--ink4)}
+.filter-select{
+  padding:9px 13px;border:1.5px solid var(--borderM);border-radius:var(--rsm);
+  font-size:13px;font-family:'Outfit',sans-serif;color:var(--ink2);
+  background:white;outline:none;cursor:pointer;transition:border-color .2s;
+  appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%238FA494' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 10px center;padding-right:28px;
+}
+.filter-select:focus{border-color:var(--g600)}
+.filter-row2{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.filter-chip{
+  padding:5px 13px;border-radius:20px;font-size:12px;font-weight:500;
+  border:1.5px solid var(--borderM);color:var(--ink3);cursor:pointer;
+  transition:all .18s;background:white;white-space:nowrap;
+}
+.filter-chip:hover{border-color:var(--g600);color:var(--g700)}
+.filter-chip.on{background:var(--g50);border-color:var(--g600);color:var(--g700)}
+.filter-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.results-count{font-size:13px;color:var(--ink3);white-space:nowrap}
+.results-count strong{color:var(--ink);font-weight:600}
+.sort-sel{padding:7px 11px;border:1.5px solid var(--borderM);border-radius:var(--rsm);font-size:12px;font-family:'Outfit',sans-serif;color:var(--ink2);background:white;outline:none;cursor:pointer;appearance:none;padding-right:24px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%238FA494' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 8px center}
+.view-toggle{display:flex;background:var(--cream);border:1.5px solid var(--borderM);border-radius:var(--rsm);overflow:hidden}
+.vt-btn{width:34px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .15s;color:var(--ink4);font-size:14px}
+.vt-btn:hover{color:var(--ink2)}
+.vt-btn.on{background:var(--g800);color:white}
+
+/* ────────── MAIN LAYOUT ────────── */
+.main-layout{display:flex;align-items:flex-start;padding:0 5% 60px;gap:22px;margin-top:24px;position:relative}
+
+/* ────────── SIDEBAR FILTERS ────────── */
+.sidebar-filters{
+  width:240px;flex-shrink:0;
+  position:sticky;top:calc(66px + 73px + 24px);
+  max-height:calc(100vh - 66px - 73px - 48px);
+  overflow-y:auto;
+}
+.sf-section{margin-bottom:20px}
+.sf-title{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--ink3);margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.sf-title::before{content:'';width:16px;height:1.5px;background:var(--g500)}
+.sf-options{display:flex;flex-direction:column;gap:4px}
+.sf-opt{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:var(--rsm);cursor:pointer;transition:background .15s;font-size:13px;color:var(--ink2)}
+.sf-opt:hover{background:var(--g50)}
+.sf-opt.on{background:var(--g50);color:var(--g700);font-weight:500}
+.sf-check{width:16px;height:16px;border-radius:4px;border:1.5px solid var(--borderM);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .15s}
+.sf-opt.on .sf-check{background:var(--g700);border-color:var(--g700)}
+.sf-opt.on .sf-check::after{content:'✓';font-size:9px;color:white;font-weight:700}
+.sf-count{margin-left:auto;font-size:10px;color:var(--ink4);font-weight:400}
+.price-range{padding:4px 0}
+.price-inputs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.price-input{display:flex;flex-direction:column;gap:3px}
+.price-input label{font-size:10px;color:var(--ink4)}
+.price-input input{padding:7px 9px;border:1.5px solid var(--borderM);border-radius:var(--rsm);font-size:12px;font-family:'Outfit',sans-serif;color:var(--ink);outline:none;width:100%;transition:border-color .15s}
+.price-input input:focus{border-color:var(--g600)}
+.range-slider{width:100%;accent-color:var(--g600);margin-top:10px;cursor:pointer}
+.beds-btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.beds-btn{width:38px;height:34px;border:1.5px solid var(--borderM);border-radius:var(--rsm);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:var(--ink3);cursor:pointer;transition:all .15s}
+.beds-btn:hover{border-color:var(--g600);color:var(--g700)}
+.beds-btn.on{background:var(--g800);border-color:var(--g800);color:white}
+.beds-btn.any{width:auto;padding:0 11px}
+.amenity-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.am-chip{padding:4px 9px;border-radius:20px;border:1.5px solid var(--borderM);font-size:10px;font-weight:500;color:var(--ink3);cursor:pointer;transition:all .15s}
+.am-chip:hover{border-color:var(--g500);color:var(--g700)}
+.am-chip.on{background:var(--g50);border-color:var(--g500);color:var(--g700)}
+.sf-clear{width:100%;padding:9px;background:transparent;border:1.5px solid var(--borderM);border-radius:var(--rsm);font-size:12px;font-family:'Outfit',sans-serif;color:var(--ink3);cursor:pointer;transition:all .2s;margin-top:8px}
+.sf-clear:hover{border-color:var(--g600);color:var(--g700)}
+
+/* ────────── LISTINGS AREA ────────── */
+.listings-area{flex:1;min-width:0}
+
+/* GRID VIEW */
+.props-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.props-grid.list-view{grid-template-columns:1fr}
+
+/* PROPERTY CARD */
+.prop-card{
+  background:white;border:1px solid var(--border);border-radius:var(--r);
+  overflow:hidden;cursor:pointer;transition:all .25s;
+  animation:fadeUp .5s cubic-bezier(.16,1,.3,1) both;
+}
+.prop-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:transparent}
+.prop-card.featured{border:1.5px solid var(--gold)}
+.prop-card.featured:hover{box-shadow:0 8px 28px rgba(201,150,58,0.2)}
+
+/* CARD IMAGE */
+.card-img{height:196px;position:relative;overflow:hidden;flex-shrink:0}
+.card-img-bg{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:60px;transition:transform .4s}
+.prop-card:hover .card-img-bg{transform:scale(1.05)}
+.g1{background:linear-gradient(145deg,#061A0E,#1D7245)}
+.g2{background:linear-gradient(145deg,#0C2340,#1a4a6e)}
+.g3{background:linear-gradient(145deg,#1a1a0e,#4a4a1a)}
+.g4{background:linear-gradient(145deg,#2a0A1A,#8B2252)}
+.g5{background:linear-gradient(145deg,#0a2028,#0D6E6E)}
+.g6{background:linear-gradient(145deg,#1A0C00,#7A3B00)}
+.g7{background:linear-gradient(145deg,#0a1a28,#1D5C8A)}
+.g8{background:linear-gradient(145deg,#0A1A0E,#2E7D52)}
+.g9{background:linear-gradient(145deg,#180A2A,#5B21B6)}
+.g10{background:linear-gradient(145deg,#1A1206,#7A6200)}
+.g11{background:linear-gradient(145deg,#060C1A,#1E3A6E)}
+.g12{background:linear-gradient(145deg,#0A1A12,#1D6645)}
+
+.card-badge-wrap{position:absolute;top:12px;left:12px;display:flex;gap:6px;flex-wrap:wrap}
+.cb{padding:4px 9px;border-radius:20px;font-size:10px;font-weight:600;letter-spacing:.3px}
+.cb-sale{background:rgba(201,150,58,0.92);color:#2a1500}
+.cb-rent{background:rgba(29,114,69,0.92);color:white}
+.cb-shortlet{background:rgba(59,130,246,0.92);color:white}
+.cb-featured{background:rgba(201,150,58,0.15);color:var(--gold);border:1px solid rgba(201,150,58,0.35)}
+.cb-new{background:rgba(239,68,68,0.9);color:white}
+.cb-approved{background:rgba(39,140,85,0.9);color:white}
+.card-fav{
+  position:absolute;top:12px;right:12px;
+  width:32px;height:32px;background:rgba(255,255,255,0.92);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:14px;
+  cursor:pointer;transition:all .2s;border:1px solid rgba(0,0,0,0.06);
+  backdrop-filter:blur(4px);
+}
+.card-fav:hover{transform:scale(1.15);background:white}
+.card-fav.saved{animation:heartPop .3s ease}
+.card-match{
+  position:absolute;bottom:10px;left:12px;
+  padding:3px 8px;background:rgba(0,0,0,0.55);backdrop-filter:blur(8px);
+  border-radius:20px;font-size:10px;font-weight:600;color:white;
+  display:flex;align-items:center;gap:4px;
+}
+.match-dot{width:5px;height:5px;border-radius:50%}
+
+/* CARD BODY */
+.card-body{padding:16px}
+.card-price{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--g800);margin-bottom:3px;line-height:1}
+.card-price span{font-family:'Outfit',sans-serif;font-size:12px;font-weight:300;color:var(--ink4)}
+.card-title{font-size:13px;font-weight:500;color:var(--ink);margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card-loc{font-size:11px;color:var(--ink4);margin-bottom:13px;display:flex;align-items:center;gap:4px}
+.card-feats{display:flex;gap:14px;font-size:11px;color:var(--ink3);padding-top:11px;border-top:1px solid var(--border)}
+
+/* LIST VIEW CARD */
+.prop-card.list-card{display:flex}
+.prop-card.list-card .card-img{width:220px;height:auto;min-height:150px}
+.prop-card.list-card .card-body{flex:1;padding:18px 20px;display:flex;flex-direction:column;justify-content:space-between}
+.list-card-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
+.lc-btns{display:flex;gap:8px}
+.lc-btn{padding:6px 14px;border-radius:var(--rsm);font-size:12px;font-weight:500;cursor:pointer;border:1.5px solid var(--borderM);background:transparent;color:var(--ink2);font-family:'Outfit',sans-serif;transition:all .2s}
+.lc-btn:hover{border-color:var(--g600);color:var(--g700)}
+.lc-btn.primary{background:var(--g800);color:white;border-color:var(--g800)}
+.lc-btn.primary:hover{background:var(--g700)}
+.list-card-desc{font-size:12px;color:var(--ink3);line-height:1.65;margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* LOAD MORE */
+.load-more-wrap{text-align:center;padding:32px 0}
+.btn-load-more{padding:13px 36px;background:transparent;border:1.5px solid var(--borderM);border-radius:var(--rsm);font-size:14px;font-weight:500;color:var(--ink2);cursor:pointer;font-family:'Outfit',sans-serif;transition:all .2s}
+.btn-load-more:hover{border-color:var(--g600);color:var(--g700);background:var(--g50)}
+
+/* EMPTY */
+.empty-state{text-align:center;padding:70px 20px;color:var(--ink4)}
+.es-icon{font-size:52px;margin-bottom:14px}
+.es-title{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--ink2);margin-bottom:7px}
+.es-sub{font-size:13px;line-height:1.7;margin-bottom:24px}
+
+/* ────────── DETAIL DRAWER ────────── */
+.drawer-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,0.42);z-index:500;
+  display:none;align-items:flex-start;justify-content:flex-end;
+  backdrop-filter:blur(3px);
+}
+.drawer-overlay.open{display:flex}
+.drawer{
+  width:480px;height:100vh;background:white;
+  overflow-y:auto;display:flex;flex-direction:column;
+  animation:slideRight .35s cubic-bezier(.16,1,.3,1);
+  box-shadow:-20px 0 60px rgba(0,0,0,0.15);
+}
+.drawer-hero{height:260px;position:relative;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}
+.drawer-hero-bg{font-size:100px;transition:transform .4s}
+.drawer:hover .drawer-hero-bg{transform:scale(1.06)}
+.drawer-close{
+  position:absolute;top:14px;left:14px;
+  width:34px;height:34px;background:rgba(255,255,255,0.9);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;font-size:16px;border:none;backdrop-filter:blur(8px);
+  transition:all .15s;
+}
+.drawer-close:hover{background:white;transform:scale(1.1)}
+.drawer-badges{position:absolute;bottom:14px;left:14px;display:flex;gap:6px}
+.drawer-body{padding:24px;flex:1}
+.dr-price{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:600;color:var(--g800);margin-bottom:2px}
+.dr-price span{font-family:'Outfit',sans-serif;font-size:14px;font-weight:300;color:var(--ink4)}
+.dr-title{font-size:18px;font-weight:500;color:var(--ink);margin-bottom:4px;line-height:1.3}
+.dr-loc{font-size:13px;color:var(--ink4);margin-bottom:20px;display:flex;align-items:center;gap:5px}
+.dr-specs{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:20px}
+.dr-spec{padding:12px;text-align:center;border-right:1px solid var(--border)}
+.dr-spec:last-child{border-right:none}
+.dr-spec-val{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:var(--ink);margin-bottom:2px}
+.dr-spec-lbl{font-size:10px;color:var(--ink4);text-transform:uppercase;letter-spacing:.5px}
+.dr-section-title{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--ink3);margin-bottom:10px;margin-top:20px}
+.dr-desc{font-size:14px;color:var(--ink2);line-height:1.75;margin-bottom:20px}
+.dr-amenities{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:20px}
+.dr-am{padding:5px 11px;background:var(--g50);color:var(--g700);border-radius:20px;font-size:11px;font-weight:500;border:1px solid var(--g100)}
+.dr-landlord{display:flex;align-items:center;gap:12px;padding:14px;background:var(--cream);border-radius:var(--r);border:1px solid var(--border);margin-bottom:20px}
+.dr-ll-av{width:44px;height:44px;border-radius:50%;background:var(--g800);color:white;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.dr-ll-name{font-size:14px;font-weight:500;color:var(--ink)}
+.dr-ll-sub{font-size:11px;color:var(--ink4);margin-top:2px}
+.dr-ll-verify{display:flex;align-items:center;gap:4px;font-size:10px;color:var(--g700);font-weight:500;margin-top:4px}
+.dr-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.dr-btn{padding:13px;border-radius:var(--rsm);font-size:13px;font-weight:500;cursor:pointer;font-family:'Outfit',sans-serif;transition:all .2s;border:none;display:flex;align-items:center;justify-content:center;gap:7px}
+.dr-btn-primary{background:var(--g800);color:white}
+.dr-btn-primary:hover{background:var(--g700)}
+.dr-btn-outline{background:transparent;color:var(--g700);border:1.5px solid var(--g600)!important;border-radius:var(--rsm)}
+.dr-btn-outline:hover{background:var(--g50)}
+.dr-btn-full{grid-column:span 2;background:var(--goldLt);color:var(--g950);border:1px solid rgba(201,150,58,0.3)!important}
+.dr-btn-full:hover{background:#FDE68A}
+.dr-contact{background:var(--cream);border-radius:var(--r);border:1px solid var(--border);padding:14px;text-align:center;font-size:12px;color:var(--ink3)}
+.dr-phone{font-size:18px;font-weight:600;color:var(--ink);font-family:'Cormorant Garamond',serif;margin:4px 0;letter-spacing:.5px}
+.dr-similar{margin-top:24px;padding-top:20px;border-top:1px solid var(--border)}
+.dr-sim-title{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--ink3);margin-bottom:12px}
+.sim-card{display:flex;gap:11px;padding:10px;border-radius:var(--r);border:1px solid var(--border);cursor:pointer;transition:all .2s;margin-bottom:9px}
+.sim-card:hover{background:var(--g50);border-color:var(--g100)}
+.sim-img{width:62px;height:52px;border-radius:var(--rsm);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.sim-price{font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:600;color:var(--g700)}
+.sim-title{font-size:11px;color:var(--ink);font-weight:500;margin-bottom:2px}
+.sim-loc{font-size:10px;color:var(--ink4)}
+
+/* ────────── TOAST ────────── */
+.gl-toast{
+  position:fixed;bottom:24px;right:24px;
+  background:var(--ink);color:white;padding:12px 18px;
+  border-radius:var(--r);font-size:13px;box-shadow:var(--shadow-lg);
+  z-index:600;display:flex;align-items:center;gap:9px;
+  opacity:0;transform:translateY(20px);transition:all .3s cubic-bezier(.16,1,.3,1);
+  max-width:340px;line-height:1.5;
+}
+.gl-toast.show{opacity:1;transform:translateY(0)}
+
+/* ────────── FEATURED SECTION ────────── */
+.featured-strip{
+  background:linear-gradient(135deg,var(--g950),var(--g900));
+  border-radius:var(--r);padding:20px 22px;margin-bottom:22px;
+  border:1px solid rgba(201,150,58,0.18);overflow:hidden;position:relative;
+}
+.featured-strip::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 100% 50%,rgba(201,150,58,0.08) 0%,transparent 70%)}
+.fs-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;position:relative;z-index:1}
+.fs-eyebrow{font-size:10px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:var(--gold)}
+.fs-more{font-size:11px;color:rgba(255,255,255,0.45);cursor:pointer;transition:color .2s}
+.fs-more:hover{color:rgba(255,255,255,.75)}
+.fs-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;position:relative;z-index:1}
+.fs-card{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:var(--rsm);padding:12px;cursor:pointer;transition:all .2s}
+.fs-card:hover{background:rgba(255,255,255,0.09);transform:translateY(-2px)}
+.fs-emoji{font-size:28px;margin-bottom:8px;display:block}
+.fs-price{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:600;color:white;margin-bottom:2px}
+.fs-title{font-size:11px;color:rgba(255,255,255,0.65);margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fs-loc{font-size:10px;color:rgba(255,255,255,0.35)}
+
+/* ────────── MAP TOGGLE PANEL ────────── */
+.map-panel{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%);
+  background:white;border-radius:var(--rxl);box-shadow:var(--shadow-lg);
+  padding:10px 20px;display:flex;align-items:center;gap:14px;z-index:200;
+  border:1px solid var(--border);animation:slideDown .4s .5s both;
+}
+.mp-label{font-size:13px;font-weight:500;color:var(--ink)}
+.mp-toggle{position:relative;width:44px;height:24px;cursor:pointer}
+.mp-toggle input{opacity:0;width:0;height:0;position:absolute}
+.mp-slider{position:absolute;inset:0;background:var(--borderM);border-radius:12px;transition:background .2s}
+.mp-toggle input:checked+.mp-slider{background:var(--g600)}
+.mp-slider::before{content:'';position:absolute;width:18px;height:18px;background:white;border-radius:50%;top:3px;left:3px;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,0.2)}
+.mp-toggle input:checked+.mp-slider::before{transform:translateX(20px)}
+.mp-div{width:1px;height:20px;background:var(--border)}
+.mp-count{font-size:12px;color:var(--ink3);<strong id="mpCount">24</strong> properties}
+
+/* ────────── PAGINATION ────────── */
+.pagination{display:flex;align-items:center;justify-content:center;gap:6px;padding:32px 0 16px}
+.pg-btn{width:36px;height:36px;border-radius:var(--rsm);border:1.5px solid var(--borderM);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;color:var(--ink2);cursor:pointer;transition:all .2s;background:white}
+.pg-btn:hover{border-color:var(--g600);color:var(--g700)}
+.pg-btn.on{background:var(--g800);color:white;border-color:var(--g800)}
+.pg-btn.dots{cursor:default;color:var(--ink4);border-color:transparent;background:transparent}
+.pg-btn.arrow:hover{background:var(--g50)}
+
+/* ────────── RESPONSIVE ────────── */
+@media(max-width:1000px){.sidebar-filters{display:none}.main-layout{padding:0 4% 48px}}
+@media(max-width:720px){.props-grid{grid-template-columns:1fr}.ph-stats{gap:18px}.ph-stat-div{display:none}.drawer{width:100%}.fs-cards{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.filter-row1{flex-direction:column;align-items:stretch}.search-inp-wrap{min-width:unset}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="navbar">
+  <a class="logo" href="houselink-landing.html">
+    <div class="logo-mark"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></div>
+    <span class="logo-word">House<em>Link</em></span>
+  </a>
+  <div class="nav-right">
+    <div class="save-count-pill" onclick="showSavedOnly()">
+      <span>❤️</span>
+      <span class="sc-num" id="savedCount">0</span>
+      <span style="font-size:12px;color:var(--ink3)">saved</span>
+    </div>
+    <button class="btn-nav" onclick="location.href='houselink-signin.html'">Sign In</button>
+    <button class="btn-nav-cta" onclick="location.href='houselink-signin.html'">List a Property</button>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="ph-bg"></div><div class="ph-grid"></div>
+  <div class="ph-inner">
+    <div class="ph-breadcrumb">
+      <a href="houselink-landing.html">Home</a>
+      <span>›</span>
+      <span style="color:rgba(255,255,255,0.65)">All Properties</span>
+    </div>
+    <div class="ph-eyebrow"><div class="ph-dot"></div>Browse All Listings</div>
+    <h1 class="ph-title">Find your <strong>perfect property</strong></h1>
+    <p class="ph-sub">Over 12,400 verified homes, apartments, land, and commercial spaces across Nigeria. Filter, compare, and connect directly with owners.</p>
+    <div class="ph-stats">
+      <div class="ph-stat"><div class="ph-stat-val" id="totalCount">12,402</div><div class="ph-stat-lbl">total listings</div></div>
+      <div class="ph-stat-div"></div>
+      <div class="ph-stat"><div class="ph-stat-val">36</div><div class="ph-stat-lbl">cities</div></div>
+      <div class="ph-stat-div"></div>
+      <div class="ph-stat"><div class="ph-stat-val">98%</div><div class="ph-stat-lbl">verified</div></div>
+      <div class="ph-stat-div"></div>
+      <div class="ph-stat"><div class="ph-stat-val">4.9★</div><div class="ph-stat-lbl">avg rating</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- FILTER BAR -->
+<div class="filter-bar" id="filterBar">
+  <div class="filter-row1">
+    <div class="search-inp-wrap">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" id="searchInput" placeholder="Search by city, area, property name…" oninput="applyFilters()"/>
+    </div>
+    <select class="filter-select" id="cityFilter" onchange="applyFilters()">
+      <option value="">All Cities</option>
+      <option>Lagos</option><option>Abuja</option><option>Port Harcourt</option>
+      <option>Ibadan</option><option>Kano</option><option>Enugu</option>
+    </select>
+    <select class="filter-select" id="purposeFilter" onchange="applyFilters()">
+      <option value="">Buy or Rent</option>
+      <option value="sale">For Sale</option>
+      <option value="rent">For Rent</option>
+      <option value="shortlet">Short Let</option>
+    </select>
+    <select class="filter-select" id="typeFilter" onchange="applyFilters()">
+      <option value="">All Types</option>
+      <option>Apartment</option><option>House</option><option>Duplex</option>
+      <option>Land</option><option>Commercial</option><option>Terrace</option>
+    </select>
+  </div>
+  <div class="filter-row2">
+    <div class="filter-chip on" onclick="toggleChip(this,'all')" data-filter="all">All</div>
+    <div class="filter-chip" onclick="toggleChip(this,'new')" data-filter="new">🆕 New</div>
+    <div class="filter-chip" onclick="toggleChip(this,'featured')" data-filter="featured">⭐ Featured</div>
+    <div class="filter-chip" onclick="toggleChip(this,'pool')" data-filter="pool">🏊 Pool</div>
+    <div class="filter-chip" onclick="toggleChip(this,'generator')" data-filter="generator">⚡ Generator</div>
+    <div class="filter-chip" onclick="toggleChip(this,'serviced')" data-filter="serviced">🛎️ Serviced</div>
+    <div class="filter-chip" onclick="toggleChip(this,'3plus')" data-filter="3plus">🛏 3+ Beds</div>
+    <div class="filter-chip" onclick="toggleChip(this,'bq')" data-filter="bq">🏠 BQ</div>
+    <div class="filter-right">
+      <div class="results-count">Showing <strong id="resultCount">24</strong> of <span id="totalShown">24</span></div>
+      <select class="sort-sel" id="sortFilter" onchange="applyFilters()">
+        <option value="match">Best Match</option>
+        <option value="newest">Newest First</option>
+        <option value="price-asc">Price: Low → High</option>
+        <option value="price-desc">Price: High → Low</option>
+        <option value="views">Most Viewed</option>
+      </select>
+      <div class="view-toggle">
+        <div class="vt-btn on" id="gridBtn" onclick="setView('grid')">⊞</div>
+        <div class="vt-btn" id="listBtn" onclick="setView('list')">☰</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN LAYOUT -->
+<div class="main-layout">
+
+  <!-- SIDEBAR FILTERS -->
+  <aside class="sidebar-filters">
+    <div class="sf-section">
+      <div class="sf-title">Purpose</div>
+      <div class="sf-options">
+        <div class="sf-opt on" onclick="setSideFilter('purpose','',this)"><div class="sf-check"></div>All Listings<span class="sf-count">12,402</span></div>
+        <div class="sf-opt" onclick="setSideFilter('purpose','sale',this)"><div class="sf-check"></div>For Sale<span class="sf-count">6,841</span></div>
+        <div class="sf-opt" onclick="setSideFilter('purpose','rent',this)"><div class="sf-check"></div>For Rent<span class="sf-count">4,920</span></div>
+        <div class="sf-opt" onclick="setSideFilter('purpose','shortlet',this)"><div class="sf-check"></div>Short Let<span class="sf-count">641</span></div>
+      </div>
+    </div>
+    <div class="sf-section">
+      <div class="sf-title">Property Type</div>
+      <div class="sf-options">
+        <div class="sf-opt" onclick="setSideFilter('type','Apartment',this)"><div class="sf-check"></div>Apartment<span class="sf-count">4,210</span></div>
+        <div class="sf-opt" onclick="setSideFilter('type','House',this)"><div class="sf-check"></div>House<span class="sf-count">3,841</span></div>
+        <div class="sf-opt" onclick="setSideFilter('type','Duplex',this)"><div class="sf-check"></div>Duplex<span class="sf-count">1,204</span></div>
+        <div class="sf-opt" onclick="setSideFilter('type','Terrace',this)"><div class="sf-check"></div>Terrace<span class="sf-count">920</span></div>
+        <div class="sf-opt" onclick="setSideFilter('type','Land',this)"><div class="sf-check"></div>Land<span class="sf-count">1,540</span></div>
+        <div class="sf-opt" onclick="setSideFilter('type','Commercial',this)"><div class="sf-check"></div>Commercial<span class="sf-count">687</span></div>
+      </div>
+    </div>
+    <div class="sf-section">
+      <div class="sf-title">City</div>
+      <div class="sf-options">
+        <div class="sf-opt" onclick="setSideFilter('city','Lagos',this)"><div class="sf-check"></div>Lagos<span class="sf-count">5,840</span></div>
+        <div class="sf-opt" onclick="setSideFilter('city','Abuja',this)"><div class="sf-check"></div>Abuja<span class="sf-count">3,210</span></div>
+        <div class="sf-opt" onclick="setSideFilter('city','Port Harcourt',this)"><div class="sf-check"></div>Port Harcourt<span class="sf-count">1,421</span></div>
+        <div class="sf-opt" onclick="setSideFilter('city','Ibadan',this)"><div class="sf-check"></div>Ibadan<span class="sf-count">890</span></div>
+        <div class="sf-opt" onclick="setSideFilter('city','Enugu',this)"><div class="sf-check"></div>Enugu<span class="sf-count">540</span></div>
+      </div>
+    </div>
+    <div class="sf-section">
+      <div class="sf-title">Bedrooms</div>
+      <div class="beds-btns">
+        <div class="beds-btn any on" onclick="setBeds('any',this)">Any</div>
+        <div class="beds-btn" onclick="setBeds(1,this)">1</div>
+        <div class="beds-btn" onclick="setBeds(2,this)">2</div>
+        <div class="beds-btn" onclick="setBeds(3,this)">3</div>
+        <div class="beds-btn" onclick="setBeds(4,this)">4</div>
+        <div class="beds-btn" onclick="setBeds('5+',this)">5+</div>
+      </div>
+    </div>
+    <div class="sf-section">
+      <div class="sf-title">Price Range</div>
+      <div class="price-range">
+        <input type="range" class="range-slider" min="0" max="500000000" step="1000000" value="500000000" oninput="applyFilters()"/>
+        <div class="price-inputs">
+          <div class="price-input"><label>Min (₦)</label><input type="text" placeholder="0" id="priceMin" oninput="applyFilters()"/></div>
+          <div class="price-input"><label>Max (₦)</label><input type="text" placeholder="Any" id="priceMax" oninput="applyFilters()"/></div>
+        </div>
+      </div>
+    </div>
+    <div class="sf-section">
+      <div class="sf-title">Amenities</div>
+      <div class="amenity-chips" id="amenityChips"></div>
+    </div>
+    <button class="sf-clear" onclick="clearFilters()">↺ Clear All Filters</button>
+  </aside>
+
+  <!-- LISTINGS AREA -->
+  <div class="listings-area">
+
+    <!-- FEATURED STRIP -->
+    <div class="featured-strip" id="featuredStrip">
+      <div class="fs-header">
+        <div class="fs-eyebrow">★ Featured Listings</div>
+        <div class="fs-more" onclick="filterFeatured()">See all featured →</div>
+      </div>
+      <div class="fs-cards" id="featuredCards"></div>
+    </div>
+
+    <!-- APPROVED LISTING NOTICE -->
+    <div id="approvedNotice" style="display:none;background:linear-gradient(130deg,var(--g50),white);border:1.5px solid var(--g200);border-radius:var(--r);padding:14px 18px;margin-bottom:18px;display:none;align-items:center;gap:12px;animation:slideDown .4s ease both">
+      <div style="font-size:24px">🎉</div>
+      <div>
+        <div style="font-size:13px;font-weight:500;color:var(--g800)" id="approvedNoticeTitle">New listing just approved by admin!</div>
+        <div style="font-size:11px;color:var(--ink3);margin-top:2px" id="approvedNoticeDesc">It appears at the top of this page.</div>
+      </div>
+      <button onclick="this.closest('[id=approvedNotice]').style.display='none'" style="margin-left:auto;background:none;border:none;cursor:pointer;font-size:16px;color:var(--ink4)">✕</button>
+    </div>
+
+    <!-- GRID -->
+    <div class="props-grid" id="propsGrid"></div>
+
+    <!-- LOAD MORE / PAGINATION -->
+    <div class="pagination" id="pagination"></div>
+
+    <div class="load-more-wrap" id="loadMoreWrap">
+      <button class="btn-load-more" onclick="loadMore()">Load 12 more properties ↓</button>
+      <div style="font-size:12px;color:var(--ink4);margin-top:8px" id="loadMeta"></div>
+    </div>
+  </div>
+</div>
+
+<!-- MAP TOGGLE PILL -->
+<div class="map-panel">
+  <span style="font-size:14px">🗺️</span>
+  <span class="mp-label">Show Map</span>
+  <label class="mp-toggle"><input type="checkbox" onchange="toggleMap(this)"/><div class="mp-slider"></div></label>
+  <div class="mp-div"></div>
+  <span style="font-size:12px;color:var(--ink3)"><strong id="mpCount">24</strong> visible</span>
+</div>
+
+<!-- PROPERTY DETAIL DRAWER -->
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawerOut(event)">
+  <div class="drawer" id="drawer">
+    <div class="drawer-hero" id="drHero">
+      <div class="drawer-hero-bg" id="drEmoji"></div>
+      <button class="drawer-close" onclick="closeDrawer()">←</button>
+      <div class="drawer-badges" id="drBadges"></div>
+    </div>
+    <div class="drawer-body">
+      <div class="dr-price" id="drPrice"></div>
+      <div class="dr-title" id="drTitle"></div>
+      <div class="dr-loc" id="drLoc"></div>
+      <div class="dr-specs" id="drSpecs"></div>
+      <div class="dr-section-title">About this property</div>
+      <div class="dr-desc" id="drDesc"></div>
+      <div class="dr-section-title">Amenities</div>
+      <div class="dr-amenities" id="drAmenities"></div>
+      <div class="dr-section-title">Listed by</div>
+      <div class="dr-landlord" id="drLandlord"></div>
+      <div class="dr-actions" id="drActions"></div>
+      <div class="dr-contact" id="drContact"></div>
+      <div class="dr-similar" id="drSimilar"></div>
+    </div>
+  </div>
+</div>
+
+<div class="gl-toast" id="glToast"></div>
+
+<script>
+/* ──────────────── DATA ──────────────── */
+const allListings = [
+  {id:'HL-1001',emoji:'🏡',gradient:'g1',title:'Luxury 5-Bed Duplex with Pool',city:'Lekki Phase 1',state:'Lagos',type:'Duplex',purpose:'sale',price:180000000,priceStr:'₦180,000,000',suffix:'',beds:5,baths:4,size:420,views:2841,match:96,featured:true,isNew:false,amenities:['Swimming Pool','24/7 Generator','CCTV','Smart Home','Boys Quarters','Fitted Kitchen','Solar'],desc:'Stunning luxury duplex finished to the highest international standards. Features a heated private pool, home cinema, smart automation, and landscaped gardens. Set in a secure gated estate with 24/7 security.',owner:'Babatunde Mustapha',ownerInit:'BM',ownerColor:'#C9963A',phone:'0802 345 6789',verified:true},
+  {id:'HL-1002',emoji:'🏢',gradient:'g2',title:'Modern 3-Bed Apartment, City View',city:'Victoria Island',state:'Lagos',type:'Apartment',purpose:'rent',price:4500000,priceStr:'₦4,500,000',suffix:'/yr',beds:3,baths:2,size:140,views:1421,match:91,featured:true,isNew:true,amenities:['24/7 Generator','CCTV','Gym','Parking','Air Con','Fitted Kitchen'],desc:'Tastefully furnished apartment on the 7th floor with panoramic lagoon views. Located in a luxury estate with gym, rooftop terrace, and 24/7 concierge.',owner:'Emeka Okafor',ownerInit:'EO',ownerColor:'#059669',phone:'0803 456 7890',verified:true},
+  {id:'HL-1003',emoji:'🏠',gradient:'g3',title:'4-Bed Detached House, GRA',city:'GRA Phase 2',state:'Port Harcourt',type:'House',purpose:'sale',price:65000000,priceStr:'₦65,000,000',suffix:'',beds:4,baths:3,size:280,views:841,match:74,featured:false,isNew:false,amenities:['Boys Quarters','Garden','Parking','Borehole','Gate House'],desc:'Well-maintained detached house on a quiet street in GRA Phase 2. Features spacious rooms, large compound with garden, and double garage. Quiet neighbourhood.',owner:'Chukwudi Obi',ownerInit:'CO',ownerColor:'#7C3AED',phone:'0804 567 8901',verified:false},
+  {id:'HL-1004',emoji:'🏘️',gradient:'g5',title:'Spacious 3-Bed Terrace, Maitama',city:'Maitama',state:'Abuja',type:'Terrace',purpose:'rent',price:3500000,priceStr:'₦3,500,000',suffix:'/yr',beds:3,baths:3,size:180,views:621,match:88,featured:false,isNew:true,amenities:['24/7 Generator','Boys Quarters','Fitted Kitchen','Parking','Security'],desc:'Well-maintained terrace house in the prestigious Maitama district. The compound is quiet and secure with 24/7 security and easy access to major roads.',owner:'Aisha Suleiman',ownerInit:'AS',ownerColor:'#0D9488',phone:'0805 678 9012',verified:true},
+  {id:'HL-1005',emoji:'🏛️',gradient:'g4',title:'2-Bed Apartment, Oniru Estate',city:'Lagos Island',state:'Lagos',type:'Apartment',purpose:'rent',price:2800000,priceStr:'₦2,800,000',suffix:'/yr',beds:2,baths:2,size:95,views:482,match:82,featured:false,isNew:false,amenities:['Gate House','Parking','Generator','Borehole'],desc:'Well-maintained apartment in the serene Oniru Estate. Quiet compound, 24/7 security, easy access to the Lekki-Epe expressway and great amenities.',owner:'Ngozi Adeyemi',ownerInit:'NA',ownerColor:'#B45309',phone:'0806 789 0123',verified:true},
+  {id:'HL-1006',emoji:'🌿',gradient:'g6',title:'5-Bed Mansion on 1200sqm',city:'Asokoro',state:'Abuja',type:'House',purpose:'sale',price:450000000,priceStr:'₦450,000,000',suffix:'',beds:5,baths:6,size:1200,views:1840,match:69,featured:true,isNew:false,amenities:['Swimming Pool','Cinema Room','Smart Home','Gym','Solar','Generator','CCTV','BQ'],desc:'Palatial mansion on a massive 1,200 sqm plot in Asokoro. Custom-built with Italian marble finishes, cinema room, gym, and a resort-style pool.',owner:'HousePoint Agency',ownerInit:'HP',ownerColor:'#DC2626',phone:'0807 890 1234',verified:true},
+  {id:'HL-1007',emoji:'🏗️',gradient:'g7',title:'Land Plot, Ibeju-Lekki',city:'Ibeju-Lekki',state:'Lagos',type:'Land',purpose:'sale',price:18000000,priceStr:'₦18,000,000',suffix:'',beds:0,baths:0,size:500,views:320,match:55,featured:false,isNew:true,amenities:['C of O','Surveyed','Dry Land','Road Access'],desc:'Well-situated 500 sqm land plot in rapidly developing Ibeju-Lekki. Complete with Certificate of Occupancy. Perfect for residential or commercial development.',owner:'Landmark Properties',ownerInit:'LP',ownerColor:'#1E40AF',phone:'0808 901 2345',verified:true},
+  {id:'HL-1008',emoji:'🏙️',gradient:'g8',title:'1-Bed Studio, Yaba',city:'Yaba',state:'Lagos',type:'Apartment',purpose:'rent',price:1200000,priceStr:'₦1,200,000',suffix:'/yr',beds:1,baths:1,size:45,views:214,match:71,featured:false,isNew:false,amenities:['Generator','Security','Water'],desc:'Compact and well-designed studio apartment in the heart of Yaba. Perfect for young professionals. Walking distance to tech hubs, restaurants, and public transport.',owner:'Tunde Bakare',ownerInit:'TB',ownerColor:'#92400E',phone:'0809 012 3456',verified:false},
+  {id:'HL-1009',emoji:'🏬',gradient:'g9',title:'Commercial Office Space, Wuse II',city:'Wuse II',state:'Abuja',type:'Commercial',purpose:'rent',price:6000000,priceStr:'₦6,000,000',suffix:'/yr',beds:0,baths:2,size:230,views:176,match:48,featured:false,isNew:false,amenities:['24/7 Generator','Elevator','CCTV','Parking','AC','Reception'],desc:'Premium open-plan office space on the 4th floor of a Grade-A office building in Wuse II. Suitable for SMEs, law firms, and corporate offices.',owner:'Prime Properties',ownerInit:'PP',ownerColor:'#5B21B6',phone:'0810 123 4567',verified:true},
+  {id:'HL-1010',emoji:'🌊',gradient:'g10',title:'4-Bed Beach House, Eko Atlantic',city:'Eko Atlantic',state:'Lagos',type:'House',purpose:'sale',price:320000000,priceStr:'₦320,000,000',suffix:'',beds:4,baths:4,size:380,views:2210,match:80,featured:true,isNew:true,amenities:['Ocean View','Swimming Pool','Smart Home','Generator','CCTV','Gym','Fitted Kitchen'],desc:'Breathtaking oceanfront residence in the exclusive Eko Atlantic City. Floor-to-ceiling glass walls, private deck with ocean views, and resort-style amenities.',owner:'Eko Premier Homes',ownerInit:'EP',ownerColor:'#0369A1',phone:'0811 234 5678',verified:true},
+  {id:'HL-1011',emoji:'🏡',gradient:'g11',title:'3-Bed Apartment, Jabi',city:'Jabi',state:'Abuja',type:'Apartment',purpose:'rent',price:2200000,priceStr:'₦2,200,000',suffix:'/yr',beds:3,baths:2,size:125,views:391,match:77,featured:false,isNew:false,amenities:['Generator','Parking','Security','Fitted Kitchen'],desc:'Spacious apartment in a serene estate in Jabi. Features well-maintained rooms, a modern kitchen, and is close to Jabi Lake Mall and key Abuja landmarks.',owner:'Kemi Adetoye',ownerInit:'KA',ownerColor:'#2D5F8A',phone:'0812 345 6789',verified:true},
+  {id:'HL-1012',emoji:'🌳',gradient:'g12',title:'6-Bed Villa, Banana Island',city:'Banana Island',state:'Lagos',type:'House',purpose:'sale',price:1200000000,priceStr:'₦1,200,000,000',suffix:'',beds:6,baths:7,size:1800,views:4210,match:58,featured:true,isNew:false,amenities:['Pool','Cinema','Gym','Smart Home','CCTV','Solar','Generator','BQ','Ocean View'],desc:'Rare ultra-luxury villa on the exclusive Banana Island. One of Lagos\'s most prestigious addresses. Features a private cinema, wine cellar, indoor pool, and 7-car garage.',owner:'VIP Realty Nigeria',ownerInit:'VR',ownerColor:'#6D28D9',phone:'0813 456 7890',verified:true},
+  {id:'HL-1013',emoji:'🏘️',gradient:'g1',title:'2-Bed Terrace, Apo',city:'Apo',state:'Abuja',type:'Terrace',purpose:'rent',price:1800000,priceStr:'₦1,800,000',suffix:'/yr',beds:2,baths:2,size:90,views:241,match:65,featured:false,isNew:true,amenities:['Generator','Parking','Security','Borehole'],desc:'Neat and well-maintained terrace in a gated estate in Apo. Suitable for small families and working couples.',owner:'Fatima El-Amin',ownerInit:'FE',ownerColor:'#047857',phone:'0814 567 8901',verified:false},
+  {id:'HL-1014',emoji:'🏦',gradient:'g3',title:'Warehouse & Office, Oshodi',city:'Oshodi',state:'Lagos',type:'Commercial',purpose:'rent',price:12000000,priceStr:'₦12,000,000',suffix:'/yr',beds:0,baths:3,size:800,views:98,match:42,featured:false,isNew:false,amenities:['Loading Bay','Security','3-Phase Power','Generator','CCTV'],desc:'Large commercial warehouse with attached office and loading bay in Oshodi Industrial Area. Ideal for logistics, FMCG storage, or manufacturing use.',owner:'Industrial Properties Ltd',ownerInit:'IL',ownerColor:'#92400E',phone:'0815 678 9012',verified:true},
+  {id:'HL-1015',emoji:'🌴',gradient:'g5',title:'3-Bed Serviced Apartment, Ikoyi',city:'Ikoyi',state:'Lagos',type:'Apartment',purpose:'shortlet',price:250000,priceStr:'₦250,000',suffix:'/night',beds:3,baths:3,size:165,views:1120,match:85,featured:true,isNew:false,amenities:['Fully Furnished','Pool','Gym','24/7 Staff','Netflix','Fast Wifi','Breakfast'],desc:'Exquisitely furnished 3-bedroom serviced apartment available for short-term stays. Prime Ikoyi location, full hotel-grade services, and a rooftop pool.',owner:'Lagos Shortlets',ownerInit:'LS',ownerColor:'#0891B2',phone:'0816 789 0123',verified:true},
+  {id:'HL-1016',emoji:'🏗️',gradient:'g7',title:'2 Plots Land, Mowe',city:'Mowe',state:'Ogun',type:'Land',purpose:'sale',price:8000000,priceStr:'₦8,000,000',suffix:'',beds:0,baths:0,size:1000,views:64,match:38,featured:false,isNew:true,amenities:['Gazette','Surveyed','Road Access'],desc:'Two adjoining 500sqm plots in developing Mowe axis. Very close to the Lagos-Ibadan expressway. Suitable for residential estate development.',owner:'Mowe Real Estate',ownerInit:'MR',ownerColor:'#15803D',phone:'0817 890 1234',verified:false},
+  {id:'HL-1017',emoji:'🏠',gradient:'g4',title:'4-Bed Detached, Magodo GRA',city:'Magodo GRA',state:'Lagos',type:'House',purpose:'sale',price:95000000,priceStr:'₦95,000,000',suffix:'',beds:4,baths:4,size:310,views:724,match:72,featured:false,isNew:false,amenities:['Generator','BQ','Garden','CCTV','Parking','Borehole'],desc:'Fully detached 4-bedroom house in the prestigious Magodo GRA estate. Features a well-maintained garden, boys quarters, and spacious compound.',owner:'Tunde Bakare',ownerInit:'TB',ownerColor:'#92400E',phone:'0818 901 2345',verified:true},
+  {id:'HL-1018',emoji:'🏢',gradient:'g9',title:'Executive 2-Bed, Banana Island',city:'Banana Island',state:'Lagos',type:'Apartment',purpose:'rent',price:18000000,priceStr:'₦18,000,000',suffix:'/yr',beds:2,baths:2,size:200,views:892,match:79,featured:false,isNew:false,amenities:['Furnished','CCTV','Concierge','Parking','AC','Ocean View'],desc:'Prestige furnished apartment in a luxury tower on Banana Island with direct ocean views. Serviced with 24/7 concierge, valet parking, and state-of-the-art security.',owner:'Island Luxury Realty',ownerInit:'IL',ownerColor:'#5B21B6',phone:'0819 012 3456',verified:true},
+  {id:'HL-1019',emoji:'🏡',gradient:'g6',title:'3-Bed Bungalow, Ibadan GRA',city:'Ibadan GRA',state:'Ibadan',type:'House',purpose:'sale',price:32000000,priceStr:'₦32,000,000',suffix:'',beds:3,baths:2,size:200,views:213,match:62,featured:false,isNew:true,amenities:['Generator','Borehole','Parking','Garden'],desc:'Charming bungalow in the quiet Ibadan GRA. Large compound, close to major hospitals and schools. Ideal for families relocating to Ibadan.',owner:'Ibadan Properties Hub',ownerInit:'IH',ownerColor:'#B45309',phone:'0820 123 4567',verified:false},
+  {id:'HL-1020',emoji:'🏬',gradient:'g10',title:'Event Hall & Lounge, Lekki',city:'Lekki Phase 2',state:'Lagos',type:'Commercial',purpose:'rent',price:9000000,priceStr:'₦9,000,000',suffix:'/yr',beds:0,baths:4,size:620,views:541,match:44,featured:false,isNew:false,amenities:['AC','Generator','Stage','Parking','CCTV','Kitchen'],desc:'Fully equipped event hall with capacity for 500 guests. Includes a lounge, stage, commercial kitchen, and outdoor garden area. Ideal for weddings and corporate events.',owner:'Event Spaces Nigeria',ownerInit:'EN',ownerColor:'#DC2626',phone:'0821 234 5678',verified:true},
+  {id:'HL-1021',emoji:'🏗️',gradient:'g2',title:'1-Bed Studio, Wuse II',city:'Wuse II',state:'Abuja',type:'Apartment',purpose:'rent',price:900000,priceStr:'₦900,000',suffix:'/yr',beds:1,baths:1,size:40,views:178,match:68,featured:false,isNew:true,amenities:['Generator','Security','Water'],desc:'Compact studio apartment in prime Wuse II location. Perfect for young professionals. Close to Shoprite, restaurants, and major business districts.',owner:'Aisha Suleiman',ownerInit:'AS',ownerColor:'#0D9488',phone:'0822 345 6789',verified:false},
+  {id:'HL-1022',emoji:'🏰',gradient:'g8',title:'7-Bed Villa, Asokoro Extension',city:'Asokoro',state:'Abuja',type:'House',purpose:'sale',price:680000000,priceStr:'₦680,000,000',suffix:'',beds:7,baths:8,size:2200,views:3120,match:55,featured:true,isNew:false,amenities:['Pool','Gym','Cinema','Smart Home','Solar','Generator','CCTV','Helipad'],desc:'An extraordinary 7-bedroom villa in exclusive Asokoro Extension. Designed by internationally acclaimed architects with a rooftop helipad and indoor saltwater pool.',owner:'VIP Realty Nigeria',ownerInit:'VR',ownerColor:'#6D28D9',phone:'0823 456 7890',verified:true},
+  {id:'HL-1023',emoji:'🏡',gradient:'g12',title:'4-Bed Semi-Detached, Gwarinpa',city:'Gwarinpa',state:'Abuja',type:'House',purpose:'sale',price:55000000,priceStr:'₦55,000,000',suffix:'',beds:4,baths:3,size:240,views:411,match:70,featured:false,isNew:false,amenities:['Generator','BQ','Parking','Borehole','CCTV'],desc:'Spacious semi-detached house in Gwarinpa Estate, one of Abuja\'s most family-friendly neighbourhoods. Close to international schools and shopping centres.',owner:'Kemi Adetoye',ownerInit:'KA',ownerColor:'#2D5F8A',phone:'0824 567 8901',verified:true},
+  {id:'HL-1024',emoji:'🌊',gradient:'g11',title:'Penthouse, The Landmark',city:'Victoria Island',state:'Lagos',type:'Apartment',purpose:'rent',price:60000000,priceStr:'₦60,000,000',suffix:'/yr',beds:4,baths:5,size:650,views:1980,match:83,featured:true,isNew:false,amenities:['Penthouse','Ocean View','Private Pool','Concierge','Smart Home','Gym','Valet'],desc:'One of Lagos\'s most exclusive penthouses at The Landmark. Private rooftop terrace with plunge pool, 360° ocean views, and hotel-grade concierge service.',owner:'The Landmark Residences',ownerInit:'LR',ownerColor:'#0369A1',phone:'0825 678 9012',verified:true},
+];
+
+/* State */
+let currentView = 'grid';
+let savedIds = new Set();
+let filteredListings = [...allListings];
+let displayedCount = 12;
+let activeChips = new Set(['all']);
+let selectedBeds = 'any';
+let sideFilters = {purpose:'',type:'',city:''};
+let currentDetailId = null;
+
+/* ────────── INIT ────────── */
+(function init(){
+  renderAmenityChips();
+  renderFeatured();
+  applyFilters();
+  checkApprovedListing();
+  window.addEventListener('scroll',()=>document.getElementById('navbar').classList.toggle('scrolled',scrollY>10));
+})();
+
+/* ────────── CHECK APPROVED LISTING ────────── */
+function checkApprovedListing(){
+  try{
+    const state = HL.get();
+    if(!state.approvedListing) return;
+    const l = state.approvedListing;
+    // Inject at front of listings
+    const exists = allListings.find(p=>p.id==='APPROVED');
+    if(!exists){
+      allListings.unshift({
+        id:'APPROVED',emoji:'🏘️',gradient:'g5',
+        title:l.title,city:l.city||'—',state:'Nigeria',
+        type:l.type||'Property',purpose:'rent',
+        price:parseFloat((l.price||'₦0').replace(/[₦,/yr]/g,'')||0),
+        priceStr:l.price||'₦—',suffix:'/yr',
+        beds:3,baths:2,size:130,views:0,match:100,
+        featured:false,isNew:true,
+        amenities:['Verified','Admin Approved','New Listing'],
+        desc:'Freshly approved property listing, just published to HouseLink by the platform admin.',
+        owner:'Babatunde Mustapha',ownerInit:'BM',ownerColor:'#C9963A',
+        phone:'0802 345 6789',verified:true,isApproved:true
+      });
+    }
+    const notice = document.getElementById('approvedNotice');
+    document.getElementById('approvedNoticeTitle').textContent = '"'+l.title+'" just approved by admin!';
+    document.getElementById('approvedNoticeDesc').textContent = '📍 '+l.city+' · It appears at the top of the listings.';
+    notice.style.display='flex';
+    document.getElementById('totalCount').textContent = '12,402';
+    filteredListings = [...allListings];
+    renderGrid();
+  }catch(e){}
+}
+
+/* ────────── FILTERS ────────── */
+function applyFilters(){
+  const query = (document.getElementById('searchInput').value||'').toLowerCase();
+  const city = document.getElementById('cityFilter').value;
+  const purpose = document.getElementById('purposeFilter').value;
+  const type = document.getElementById('typeFilter').value;
+  const sort = document.getElementById('sortFilter').value;
+
+  let results = allListings.filter(p=>{
+    if(query && !p.title.toLowerCase().includes(query) && !p.city.toLowerCase().includes(query) && !p.state.toLowerCase().includes(query)) return false;
+    if(city && !p.city.includes(city) && !p.state.includes(city)) return false;
+    if(purpose && p.purpose!==purpose) return false;
+    if(type && p.type!==type) return false;
+    if(sideFilters.purpose && p.purpose!==sideFilters.purpose) return false;
+    if(sideFilters.type && p.type!==sideFilters.type) return false;
+    if(sideFilters.city && !p.city.includes(sideFilters.city) && !p.state.includes(sideFilters.city)) return false;
+    if(selectedBeds!=='any' && p.beds>0){
+      if(selectedBeds==='5+' && p.beds<5) return false;
+      if(typeof selectedBeds==='number' && p.beds!==selectedBeds) return false;
+    }
+    // Chip filters
+    if(!activeChips.has('all')){
+      if(activeChips.has('featured') && !p.featured) return false;
+      if(activeChips.has('new') && !p.isNew) return false;
+      if(activeChips.has('pool') && !p.amenities.includes('Swimming Pool') && !p.amenities.includes('Pool')) return false;
+      if(activeChips.has('generator') && !p.amenities.some(a=>a.toLowerCase().includes('generator'))) return false;
+      if(activeChips.has('serviced') && !p.amenities.some(a=>a.toLowerCase().includes('serviced')||a.toLowerCase().includes('furnished')||a.toLowerCase().includes('staff'))) return false;
+      if(activeChips.has('3plus') && p.beds<3) return false;
+      if(activeChips.has('bq') && !p.amenities.some(a=>a.toLowerCase().includes('bq')||a.toLowerCase().includes('boys quarters'))) return false;
+    }
+    return true;
+  });
+
+  // Sort
+  if(sort==='price-asc') results.sort((a,b)=>a.price-b.price);
+  else if(sort==='price-desc') results.sort((a,b)=>b.price-a.price);
+  else if(sort==='newest') results.sort((a,b)=>(b.isNew?1:0)-(a.isNew?1:0));
+  else if(sort==='views') results.sort((a,b)=>b.views-a.views);
+  else results.sort((a,b)=>b.match-a.match);
+
+  filteredListings = results;
+  displayedCount = 12;
+  document.getElementById('resultCount').textContent = Math.min(displayedCount,results.length);
+  document.getElementById('totalShown').textContent = results.length;
+  document.getElementById('mpCount').textContent = Math.min(displayedCount,results.length);
+  renderGrid();
+}
+
+function toggleChip(el, filter){
+  if(filter==='all'){
+    activeChips.clear();activeChips.add('all');
+    document.querySelectorAll('.filter-chip').forEach(c=>{c.classList.remove('on');if(c.dataset.filter==='all')c.classList.add('on')});
+  } else {
+    activeChips.delete('all');
+    document.querySelector('[data-filter="all"]').classList.remove('on');
+    if(activeChips.has(filter)){activeChips.delete(filter);el.classList.remove('on');}
+    else{activeChips.add(filter);el.classList.add('on');}
+    if(activeChips.size===0){activeChips.add('all');document.querySelector('[data-filter="all"]').classList.add('on');}
+  }
+  applyFilters();
+}
+
+function setSideFilter(key,val,el){
+  sideFilters[key]=val;
+  el.closest('.sf-options').querySelectorAll('.sf-opt').forEach(o=>o.classList.remove('on'));
+  el.classList.add('on');
+  applyFilters();
+}
+
+function setBeds(val,el){
+  selectedBeds=val;
+  document.querySelectorAll('.beds-btn').forEach(b=>b.classList.remove('on'));
+  el.classList.add('on');
+  applyFilters();
+}
+
+function clearFilters(){
+  document.getElementById('searchInput').value='';
+  document.getElementById('cityFilter').value='';
+  document.getElementById('purposeFilter').value='';
+  document.getElementById('typeFilter').value='';
+  document.getElementById('sortFilter').value='match';
+  activeChips=new Set(['all']);
+  selectedBeds='any';
+  sideFilters={purpose:'',type:'',city:''};
+  document.querySelectorAll('.filter-chip').forEach(c=>{c.classList.remove('on');if(c.dataset.filter==='all')c.classList.add('on')});
+  document.querySelectorAll('.sf-opt').forEach(o=>o.classList.remove('on'));
+  document.querySelectorAll('.sf-opt:first-child').forEach(o=>o.classList.add('on'));
+  document.querySelectorAll('.beds-btn.any').forEach(b=>b.classList.add('on'));
+  document.querySelectorAll('.beds-btn:not(.any)').forEach(b=>b.classList.remove('on'));
+  applyFilters();
+  toast('↺ All filters cleared');
+}
+
+function filterFeatured(){
+  activeChips=new Set(['featured']);
+  document.querySelectorAll('.filter-chip').forEach(c=>{c.classList.remove('on');if(c.dataset.filter==='featured')c.classList.add('on')});
+  applyFilters();
+  window.scrollTo({top:document.getElementById('filterBar').offsetTop+80,behavior:'smooth'});
+}
+
+function showSavedOnly(){
+  filteredListings = allListings.filter(p=>savedIds.has(p.id));
+  displayedCount=12;
+  renderGrid();
+  document.getElementById('resultCount').textContent=filteredListings.length;
+  document.getElementById('totalShown').textContent=filteredListings.length;
+  toast('❤️ Showing '+filteredListings.length+' saved properties');
+}
+
+/* ────────── RENDER ────────── */
+function renderGrid(){
+  const grid = document.getElementById('propsGrid');
+  const isList = currentView==='list';
+  grid.className = 'props-grid'+(isList?' list-view':'');
+  const slice = filteredListings.slice(0,displayedCount);
+
+  if(!slice.length){
+    grid.innerHTML=`<div class="empty-state" style="grid-column:1/-1"><div class="es-icon">🏠</div><div class="es-title">No properties found</div><div class="es-sub">Try adjusting your filters or search terms.</div><button class="btn-load-more" onclick="clearFilters()" style="margin:0 auto">Clear all filters →</button></div>`;
+    document.getElementById('loadMoreWrap').style.display='none';
+    renderPagination();
+    return;
+  }
+
+  grid.innerHTML = slice.map((p,i)=>{
+    const sv = savedIds.has(p.id);
+    const delay = Math.min(i*0.04,0.4);
+    const badgesHtml = [
+      p.isApproved?`<span class="cb cb-approved">✓ Approved</span>`:'',
+      p.purpose==='sale'?'<span class="cb cb-sale">For Sale</span>':p.purpose==='rent'?'<span class="cb cb-rent">For Rent</span>':'<span class="cb cb-shortlet">Short Let</span>',
+      p.featured?'<span class="cb cb-featured">★ Featured</span>':'',
+      p.isNew?'<span class="cb cb-new">New</span>':'',
+    ].filter(Boolean).join('');
+
+    if(isList){
+      return `<div class="prop-card list-card ${p.featured?'featured':''}" style="animation-delay:${delay}s" onclick="openDrawer(${allListings.indexOf(p)})">
+        <div class="card-img">
+          <div class="card-img-bg ${p.gradient}">${p.emoji}</div>
+          <div class="card-badge-wrap">${badgesHtml}</div>
+          <div class="card-fav ${sv?'saved':''}" onclick="toggleSave(event,'${p.id}')">${sv?'❤️':'🤍'}</div>
+          ${p.match>=75?`<div class="card-match"><div class="match-dot" style="background:${p.match>=90?'#36A86A':'#FFB547'}"></div>${p.match}% match</div>`:''}
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="card-price">${p.priceStr}<span>${p.suffix}</span></div>
+            <div class="card-title">${p.title}</div>
+            <div class="card-loc">📍 ${p.city}, ${p.state}</div>
+            <div class="list-card-desc">${p.desc}</div>
+          </div>
+          <div class="list-card-bottom">
+            <div class="card-feats">
+              ${p.beds>0?`<span>🛏 ${p.beds} Beds</span>`:''} ${p.baths>0?`<span>🛁 ${p.baths} Baths</span>`:''}<span>📐 ${p.size} sqm</span><span>👁 ${p.views.toLocaleString()}</span>
+            </div>
+            <div class="lc-btns">
+              <button class="lc-btn" onclick="event.stopPropagation();toggleSave(event,'${p.id}')">${sv?'❤️ Saved':'🤍 Save'}</button>
+              <button class="lc-btn primary" onclick="event.stopPropagation();openDrawer(${allListings.indexOf(p)})">View Details →</button>
+            </div>
+          </div>
+        </div>
+      </div>`;
+    }
+
+    return `<div class="prop-card ${p.featured?'featured':''}" style="animation-delay:${delay}s" onclick="openDrawer(${allListings.indexOf(p)})">
+      <div class="card-img">
+        <div class="card-img-bg ${p.gradient}">${p.emoji}</div>
+        <div class="card-badge-wrap">${badgesHtml}</div>
+        <div class="card-fav ${sv?'saved':''}" onclick="toggleSave(event,'${p.id}')">${sv?'❤️':'🤍'}</div>
+        ${p.match>=75?`<div class="card-match"><div class="match-dot" style="background:${p.match>=90?'#36A86A':'#FFB547'}"></div>${p.match}% match</div>`:''}
+      </div>
+      <div class="card-body">
+        <div class="card-price">${p.priceStr}<span>${p.suffix}</span></div>
+        <div class="card-title">${p.title}</div>
+        <div class="card-loc">📍 ${p.city}, ${p.state}</div>
+        <div class="card-feats">
+          ${p.beds>0?`<span>🛏 ${p.beds}</span>`:''} ${p.baths>0?`<span>🛁 ${p.baths}</span>`:''}<span>📐 ${p.size}m²</span>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  const remaining = filteredListings.length - displayedCount;
+  const lmw = document.getElementById('loadMoreWrap');
+  if(remaining>0){
+    lmw.style.display='block';
+    document.getElementById('loadMeta').textContent = `Showing ${Math.min(displayedCount,filteredListings.length)} of ${filteredListings.length} properties`;
+    document.querySelector('#loadMoreWrap .btn-load-more').textContent = `Load ${Math.min(12,remaining)} more properties ↓`;
+  } else {
+    lmw.style.display='none';
+  }
+  renderPagination();
+  document.getElementById('resultCount').textContent = Math.min(displayedCount,filteredListings.length);
+  document.getElementById('mpCount').textContent = Math.min(displayedCount,filteredListings.length);
+  updateSavedCount();
+}
+
+function renderPagination(){
+  const total = Math.ceil(filteredListings.length/12);
+  const current = Math.ceil(displayedCount/12);
+  if(total<=1){document.getElementById('pagination').innerHTML='';return}
+  let html = `<button class="pg-btn arrow" onclick="goPage(${Math.max(1,current-1)})">←</button>`;
+  for(let i=1;i<=total;i++){
+    if(i===1||i===total||Math.abs(i-current)<=1) html+=`<button class="pg-btn ${i===current?'on':''}" onclick="goPage(${i})">${i}</button>`;
+    else if(Math.abs(i-current)===2) html+=`<button class="pg-btn dots">…</button>`;
+  }
+  html+=`<button class="pg-btn arrow" onclick="goPage(${Math.min(total,current+1)})">→</button>`;
+  document.getElementById('pagination').innerHTML=html;
+}
+
+function goPage(p){
+  displayedCount=p*12;
+  renderGrid();
+  window.scrollTo({top:document.getElementById('filterBar').offsetTop+100,behavior:'smooth'});
+}
+
+function loadMore(){
+  displayedCount+=12;
+  renderGrid();
+}
+
+function setView(v){
+  currentView=v;
+  document.getElementById('gridBtn').classList.toggle('on',v==='grid');
+  document.getElementById('listBtn').classList.toggle('on',v==='list');
+  renderGrid();
+}
+
+function renderFeatured(){
+  const feat = allListings.filter(p=>p.featured).slice(0,3);
+  document.getElementById('featuredCards').innerHTML=feat.map(p=>`
+    <div class="fs-card" onclick="openDrawer(${allListings.indexOf(p)})">
+      <span class="fs-emoji">${p.emoji}</span>
+      <div class="fs-price">${p.priceStr}</div>
+      <div class="fs-title">${p.title}</div>
+      <div class="fs-loc">📍 ${p.city}</div>
+    </div>`).join('');
+}
+
+function renderAmenityChips(){
+  const amenities=['Swimming Pool','Generator','Boys Quarters','Smart Home','CCTV','Garden','Gym','Solar','Furnished','Ocean View','Cinema'];
+  document.getElementById('amenityChips').innerHTML=amenities.map(a=>`<div class="am-chip" onclick="this.classList.toggle('on');applyFilters()">${a}</div>`).join('');
+}
+
+/* ────────── DRAWER ────────── */
+function openDrawer(idx){
+  const p = allListings[idx];
+  if(!p) return;
+  currentDetailId = p.id;
+
+  // Hero
+  const hero = document.getElementById('drHero');
+  hero.className = 'drawer-hero '+p.gradient;
+  document.getElementById('drEmoji').textContent = p.emoji;
+  const badges = [
+    p.isApproved?`<span class="cb cb-approved">✓ Admin Approved</span>`:'',
+    p.purpose==='sale'?'<span class="cb cb-sale">For Sale</span>':p.purpose==='rent'?'<span class="cb cb-rent">For Rent</span>':'<span class="cb cb-shortlet">Short Let</span>',
+    p.featured?'<span class="cb cb-featured">★ Featured</span>':'',
+  ].filter(Boolean).join('');
+  document.getElementById('drBadges').innerHTML=badges;
+
+  // Details
+  document.getElementById('drPrice').innerHTML=p.priceStr+'<span>'+p.suffix+'</span>';
+  document.getElementById('drTitle').textContent=p.title;
+  document.getElementById('drLoc').innerHTML='📍 '+p.city+', '+p.state;
+  document.getElementById('drSpecs').innerHTML=[
+    p.beds>0?`<div class="dr-spec"><div class="dr-spec-val">${p.beds}</div><div class="dr-spec-lbl">Beds</div></div>`:'',
+    p.baths>0?`<div class="dr-spec"><div class="dr-spec-val">${p.baths}</div><div class="dr-spec-lbl">Baths</div></div>`:'',
+    `<div class="dr-spec"><div class="dr-spec-val">${p.size}</div><div class="dr-spec-lbl">sqm</div></div>`,
+    `<div class="dr-spec"><div class="dr-spec-val">${p.views>999?(p.views/1000).toFixed(1)+'K':p.views}</div><div class="dr-spec-lbl">Views</div></div>`,
+  ].filter(Boolean).join('');
+  document.getElementById('drDesc').textContent=p.desc;
+  document.getElementById('drAmenities').innerHTML=p.amenities.map(a=>`<span class="dr-am">${a}</span>`).join('');
+  document.getElementById('drLandlord').innerHTML=`
+    <div class="dr-ll-av" style="background:${p.ownerColor}">${p.ownerInit}</div>
+    <div><div class="dr-ll-name">${p.owner}</div><div class="dr-ll-sub">${p.purpose==='sale'?'Property Owner':'Landlord'} · HouseLink member</div>
+    ${p.verified?'<div class="dr-ll-verify">✓ Identity verified</div>':''}</div>`;
+
+  const sv=savedIds.has(p.id);
+  document.getElementById('drActions').innerHTML=`
+    <button class="dr-btn dr-btn-primary" onclick="location.href='houselink-signin.html'">📩 Send Enquiry</button>
+    <button class="dr-btn dr-btn-outline" style="border:1.5px solid var(--g600)!important" onclick="location.href='houselink-signin.html'">📅 Book Visit</button>
+    <button class="dr-btn dr-btn-full" style="border:1px solid rgba(201,150,58,0.3)!important" onclick="toggleSaveFromDrawer('${p.id}')">${sv?'❤️ Saved — Remove':'🤍 Save Property'}</button>`;
+  document.getElementById('drContact').innerHTML=`<div style="font-size:11px;color:var(--ink4);margin-bottom:4px">Direct contact</div><div class="dr-phone">${p.phone}</div><div style="font-size:11px;color:var(--ink3);margin-top:4px">Sign in to reveal full contact details</div>`;
+
+  // Similar
+  const similar = allListings.filter(q=>q.id!==p.id&&q.type===p.type&&q.purpose===p.purpose).slice(0,3);
+  document.getElementById('drSimilar').innerHTML=`<div class="dr-sim-title">Similar Properties</div>`+similar.map((q,i)=>`
+    <div class="sim-card" onclick="openDrawer(${allListings.indexOf(q)})">
+      <div class="sim-img ${q.gradient}">${q.emoji}</div>
+      <div><div class="sim-price">${q.priceStr}<span style="font-size:10px;color:var(--ink4)">${q.suffix}</span></div><div class="sim-title">${q.title}</div><div class="sim-loc">📍 ${q.city}</div></div>
+    </div>`).join('');
+
+  document.getElementById('drawerOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function closeDrawer(){
+  document.getElementById('drawerOverlay').classList.remove('open');
+  document.body.style.overflow='';
+  currentDetailId=null;
+}
+function closeDrawerOut(e){if(e.target===document.getElementById('drawerOverlay'))closeDrawer()}
+
+/* ────────── SAVE ────────── */
+function toggleSave(e,id){
+  e.stopPropagation();
+  savedIds.has(id)?savedIds.delete(id):savedIds.add(id);
+  const isSaved=savedIds.has(id);
+  const fav=e.currentTarget;
+  fav.textContent=isSaved?'❤️':'🤍';
+  if(isSaved) fav.classList.add('saved');
+  else fav.classList.remove('saved');
+  updateSavedCount();
+  toast(isSaved?'❤️ Property saved! Find it in your dashboard.':'🤍 Removed from saved');
+}
+
+function toggleSaveFromDrawer(id){
+  savedIds.has(id)?savedIds.delete(id):savedIds.add(id);
+  const sv=savedIds.has(id);
+  document.getElementById('drActions').querySelector('.dr-btn-full').textContent=sv?'❤️ Saved — Remove':'🤍 Save Property';
+  updateSavedCount();
+  toast(sv?'❤️ Saved!':'🤍 Removed from saved');
+  renderGrid();
+}
+
+function updateSavedCount(){
+  document.getElementById('savedCount').textContent=savedIds.size;
+}
+
+/* ────────── MAP ────────── */
+function toggleMap(cb){
+  if(cb.checked) toast('🗺️ Map view coming soon — showing pins for '+Math.min(displayedCount,filteredListings.length)+' properties');
+  else toast('Map closed');
+}
+
+/* ────────── TOAST ────────── */
+function toast(msg){
+  const t=document.getElementById('glToast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3200);
+}
+</script>
+</body>
+</html>
