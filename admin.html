@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>HouseLink — Super Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg:      #080C12;
+  --surface: #0E1420;
+  --s2:      #131B28;
+  --s3:      #1A2236;
+  --s4:      #202B40;
+  --line:    rgba(255,255,255,0.06);
+  --line-m:  rgba(255,255,255,0.10);
+  --text:    #E8EDF5;
+  --text-2:  #8B95A8;
+  --text-3:  #5A6478;
+  --cyan:    #00D4FF;
+  --cyan-d:  #0099BB;
+  --cyan-bg: rgba(0,212,255,0.08);
+  --green:   #00E5A0;
+  --green-d: #00A872;
+  --green-bg:rgba(0,229,160,0.08);
+  --amber:   #FFB547;
+  --amber-bg:rgba(255,181,71,0.08);
+  --rose:    #FF4B6E;
+  --rose-bg: rgba(255,75,110,0.08);
+  --purple:  #A78BFA;
+  --purple-bg:rgba(167,139,250,0.08);
+  --sidebar: 220px;
+  --r:       10px;
+  --r-sm:    6px;
+}
+
+@keyframes fadeUp   { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+@keyframes slideIn  { from{opacity:0;transform:translateX(14px)} to{opacity:1;transform:translateX(0)} }
+@keyframes pulse    { 0%,100%{opacity:1} 50%{opacity:0.4} }
+@keyframes scanline { 0%{transform:translateY(-100%)} 100%{transform:translateY(100vh)} }
+@keyframes spin     { to{transform:rotate(360deg)} }
+@keyframes countUp  { from{opacity:0;transform:scale(0.88)} to{opacity:1;transform:scale(1)} }
+@keyframes barGrow  { from{width:0} to{width:var(--w)} }
+@keyframes blink    { 0%,100%{opacity:1} 49%{opacity:1} 50%{opacity:0} }
+
+body {
+  font-family: 'Space Grotesk', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* scanline effect */
+body::before {
+  content: '';
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px);
+  pointer-events: none; z-index: 1000; opacity: 0.4;
+}
+
+/* ── SIDEBAR ── */
+.sidebar {
+  width: var(--sidebar); flex-shrink: 0;
+  background: var(--surface);
+  border-right: 1px solid var(--line);
+  display: flex; flex-direction: column;
+  position: fixed; top:0; left:0; bottom:0;
+  z-index: 50; overflow-y: auto;
+}
+
+.sb-logo {
+  padding: 20px 16px;
+  display: flex; align-items: center; gap: 10px;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer; text-decoration: none;
+}
+.sb-logo-mark {
+  width: 30px; height: 30px;
+  background: var(--cyan);
+  border-radius: 7px;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  box-shadow: 0 0 12px rgba(0,212,255,0.4);
+}
+.sb-logo-mark svg { width: 16px; height: 16px; fill: #080C12; }
+.sb-wordmark { font-size: 15px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+.sb-wordmark em { color: var(--cyan); font-style: normal; }
+
+.sb-admin-chip {
+  margin: 12px 16px;
+  padding: 6px 10px;
+  background: var(--rose-bg);
+  border: 1px solid rgba(255,75,110,0.2);
+  border-radius: var(--r-sm);
+  display: flex; align-items: center; gap: 7px;
+}
+.admin-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--rose); animation: pulse 2s infinite; flex-shrink: 0; }
+.admin-label { font-size: 10px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--rose); }
+
+.sb-user {
+  padding: 12px 16px;
+  display: flex; align-items: center; gap: 9px;
+  border-bottom: 1px solid var(--line);
+}
+.sb-avatar {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--cyan-d), #0044AA);
+  color: #fff; font-size: 11px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  box-shadow: 0 0 8px rgba(0,212,255,0.25);
+}
+.sb-uname { font-size: 12px; font-weight: 500; color: var(--text); }
+.sb-urole { font-size: 10px; color: var(--text-3); margin-top: 1px; }
+
+.sb-nav { flex: 1; padding: 8px 0; }
+.sb-section {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--text-3); padding: 10px 16px 5px;
+}
+.sb-item {
+  display: flex; align-items: center; gap: 9px;
+  padding: 9px 16px; font-size: 12px; font-weight: 400; color: var(--text-2);
+  cursor: pointer; transition: all 0.15s;
+  border-left: 2px solid transparent;
+}
+.sb-item:hover { color: var(--text); background: var(--s2); }
+.sb-item.active { color: var(--cyan); background: var(--cyan-bg); border-left-color: var(--cyan); }
+.sb-item svg { width: 14px; height: 14px; flex-shrink: 0; }
+.sb-badge {
+  margin-left: auto; font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; font-weight: 500; padding: 2px 6px;
+  border-radius: 4px; min-width: 18px; text-align: center;
+}
+.badge-cyan { background: var(--cyan-bg); color: var(--cyan); border: 1px solid rgba(0,212,255,0.2); }
+.badge-rose { background: var(--rose-bg); color: var(--rose); border: 1px solid rgba(255,75,110,0.2); }
+.badge-amber { background: var(--amber-bg); color: var(--amber); border: 1px solid rgba(255,181,71,0.2); }
+
+.sb-bottom { padding: 12px 16px; border-top: 1px solid var(--line); }
+.sb-logout {
+  display: flex; align-items: center; gap: 9px;
+  font-size: 12px; color: var(--text-3);
+  cursor: pointer; transition: color 0.15s; padding: 7px 0;
+}
+.sb-logout:hover { color: var(--rose); }
+.sb-logout svg { width: 13px; height: 13px; }
+
+/* ── MAIN ── */
+.main { margin-left: var(--sidebar); flex: 1; display: flex; flex-direction: column; min-height: 100vh; }
+
+/* TOPBAR */
+.topbar {
+  background: var(--surface); border-bottom: 1px solid var(--line);
+  padding: 0 24px; height: 54px;
+  display: flex; align-items: center; justify-content: space-between;
+  position: sticky; top: 0; z-index: 40;
+}
+.topbar-left { display: flex; align-items: center; gap: 12px; }
+.topbar-title { font-size: 13px; font-weight: 500; color: var(--text); }
+.topbar-breadcrumb { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-3); }
+.topbar-right { display: flex; align-items: center; gap: 10px; }
+.tb-search {
+  display: flex; align-items: center; gap: 7px;
+  background: var(--s2); border: 1px solid var(--line-m);
+  border-radius: var(--r-sm); padding: 6px 11px; min-width: 200px;
+  transition: border-color 0.15s;
+}
+.tb-search:focus-within { border-color: var(--cyan); }
+.tb-search input { border: none; outline: none; background: transparent; font-size: 12px; color: var(--text); font-family: 'Space Grotesk', sans-serif; width: 100%; }
+.tb-search input::placeholder { color: var(--text-3); }
+.tb-icon {
+  width: 32px; height: 32px; border-radius: var(--r-sm);
+  border: 1px solid var(--line-m); background: var(--s2);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 13px; transition: all 0.15s; position: relative;
+}
+.tb-icon:hover { border-color: var(--line-m); background: var(--s3); }
+.notif-dot { position: absolute; top: 6px; right: 6px; width: 6px; height: 6px; border-radius: 50%; background: var(--rose); border: 1.5px solid var(--surface); }
+.live-badge {
+  display: flex; align-items: center; gap: 5px;
+  padding: 5px 10px; background: var(--green-bg);
+  border: 1px solid rgba(0,229,160,0.2); border-radius: var(--r-sm);
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--green); font-weight: 500;
+}
+.live-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--green); animation: pulse 1.5s infinite; }
+
+/* CONTENT */
+.content { flex: 1; padding: 22px 24px; }
+.page { display: none; }
+.page.active { display: block; animation: slideIn 0.3s cubic-bezier(0.16,1,0.3,1) both; }
+.page-header { margin-bottom: 20px; display: flex; justify-content: space-between; align-items: flex-start; }
+.ph-left {}
+.ph-title { font-size: 20px; font-weight: 600; color: var(--text); margin-bottom: 3px; letter-spacing: -0.3px; }
+.ph-sub { font-size: 12px; color: var(--text-3); font-family: 'JetBrains Mono', monospace; }
+.ph-actions { display: flex; gap: 8px; }
+.btn-primary { padding: 7px 14px; background: var(--cyan); color: #080C12; border: none; border-radius: var(--r-sm); font-size: 12px; font-weight: 600; cursor: pointer; font-family: 'Space Grotesk', sans-serif; transition: all 0.15s; }
+.btn-primary:hover { background: #22DEFF; box-shadow: 0 0 12px rgba(0,212,255,0.3); }
+.btn-ghost { padding: 7px 14px; background: var(--s3); color: var(--text-2); border: 1px solid var(--line-m); border-radius: var(--r-sm); font-size: 12px; cursor: pointer; font-family: 'Space Grotesk', sans-serif; transition: all 0.15s; }
+.btn-ghost:hover { border-color: var(--line-m); color: var(--text); }
+.btn-danger { padding: 7px 14px; background: var(--rose-bg); color: var(--rose); border: 1px solid rgba(255,75,110,0.25); border-radius: var(--r-sm); font-size: 12px; cursor: pointer; font-family: 'Space Grotesk', sans-serif; transition: all 0.15s; }
+.btn-danger:hover { background: rgba(255,75,110,0.15); }
+
+/* CARDS */
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; margin-bottom: 16px; }
+.card-header { padding: 12px 16px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
+.card-title { font-size: 12px; font-weight: 500; color: var(--text); display: flex; align-items: center; gap: 7px; }
+.card-title-dot { width: 6px; height: 6px; border-radius: 50%; }
+.card-action { font-size: 11px; color: var(--cyan); cursor: pointer; font-family: 'JetBrains Mono', monospace; }
+.card-body { padding: 16px; }
+
+/* KPI METRICS */
+.metrics-row { display: grid; grid-template-columns: repeat(5,1fr); gap: 12px; margin-bottom: 18px; }
+.kpi {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--r); padding: 14px 16px;
+  transition: all 0.2s; cursor: default; position: relative; overflow: hidden;
+}
+.kpi::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+}
+.kpi.cyan::before { background: linear-gradient(90deg, var(--cyan), transparent); }
+.kpi.green::before { background: linear-gradient(90deg, var(--green), transparent); }
+.kpi.amber::before { background: linear-gradient(90deg, var(--amber), transparent); }
+.kpi.rose::before { background: linear-gradient(90deg, var(--rose), transparent); }
+.kpi.purple::before { background: linear-gradient(90deg, var(--purple), transparent); }
+.kpi:hover { background: var(--s2); border-color: var(--line-m); }
+.kpi-label { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--text-3); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+.kpi-val { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.5px; margin-bottom: 4px; animation: countUp 0.5s ease both; }
+.kpi-sub { font-size: 10px; color: var(--text-3); display: flex; align-items: center; gap: 4px; }
+.kpi-up { color: var(--green); }
+.kpi-dn { color: var(--rose); }
+.kpi-icon { position: absolute; bottom: 12px; right: 14px; font-size: 22px; opacity: 0.12; }
+
+/* TABLES */
+.tbl-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 12px; }
+thead th {
+  text-align: left; padding: 8px 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase;
+  color: var(--text-3); border-bottom: 1px solid var(--line); background: var(--s2);
+}
+tbody tr { border-bottom: 1px solid var(--line); transition: background 0.1s; cursor: pointer; }
+tbody tr:last-child { border-bottom: none; }
+tbody tr:hover { background: var(--s2); }
+tbody td { padding: 11px 12px; color: var(--text-2); vertical-align: middle; }
+.td-mono { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-3); }
+.td-name { font-weight: 500; color: var(--text); }
+.td-price { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--green); font-weight: 500; }
+.td-avatar {
+  width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 600; color: #080C12;
+}
+.td-actions { display: flex; gap: 5px; }
+.td-btn { padding: 3px 8px; border-radius: 4px; font-size: 10px; font-weight: 500; cursor: pointer; border: 1px solid var(--line-m); background: var(--s3); color: var(--text-2); font-family: 'Space Grotesk', sans-serif; transition: all 0.12s; white-space: nowrap; }
+.td-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+.td-btn.approve:hover { border-color: var(--green); color: var(--green); background: var(--green-bg); }
+.td-btn.reject:hover { border-color: var(--rose); color: var(--rose); background: var(--rose-bg); }
+.td-btn.ban:hover { border-color: var(--rose); color: var(--rose); background: var(--rose-bg); }
+.td-btn.warn:hover { border-color: var(--amber); color: var(--amber); background: var(--amber-bg); }
+
+/* STATUS PILLS */
+.sp { padding: 2px 7px; border-radius: 20px; font-size: 10px; font-weight: 500; font-family: 'JetBrains Mono', monospace; display: inline-block; }
+.sp-active { background: var(--green-bg); color: var(--green); border: 1px solid rgba(0,229,160,0.2); }
+.sp-pending { background: var(--amber-bg); color: var(--amber); border: 1px solid rgba(255,181,71,0.2); }
+.sp-inactive { background: var(--s3); color: var(--text-3); border: 1px solid var(--line); }
+.sp-banned { background: var(--rose-bg); color: var(--rose); border: 1px solid rgba(255,75,110,0.2); }
+.sp-review { background: var(--purple-bg); color: var(--purple); border: 1px solid rgba(167,139,250,0.2); }
+.sp-verified { background: var(--cyan-bg); color: var(--cyan); border: 1px solid rgba(0,212,255,0.2); }
+
+/* ROLE BADGES */
+.rb { padding: 2px 7px; border-radius: 4px; font-size: 10px; font-weight: 600; font-family: 'JetBrains Mono', monospace; }
+.rb-landlord { background: rgba(0,212,255,0.1); color: var(--cyan); }
+.rb-tenant { background: rgba(0,229,160,0.1); color: var(--green); }
+.rb-admin { background: rgba(255,75,110,0.12); color: var(--rose); }
+
+/* MINI CHARTS */
+.chart-row { display: grid; grid-template-columns: 2fr 1fr; gap: 14px; margin-bottom: 16px; }
+.sparkline { display: flex; align-items: flex-end; gap: 5px; height: 80px; padding: 4px 0; }
+.spark-bar { flex: 1; border-radius: 3px 3px 0 0; background: var(--s3); transition: background 0.2s; cursor: pointer; position: relative; }
+.spark-bar:hover { background: var(--cyan); }
+.spark-bar.hl { background: var(--cyan); opacity: 0.8; }
+.spark-lbl { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--text-3); text-align: center; margin-top: 4px; }
+.spark-col { display: flex; flex-direction: column; align-items: center; flex: 1; }
+
+/* DONUT (pure CSS) */
+.donut-wrap { display: flex; align-items: center; gap: 20px; }
+.donut { width: 90px; height: 90px; border-radius: 50%; flex-shrink: 0; position: relative; }
+.donut-inner { position: absolute; inset: 14px; background: var(--surface); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-direction: column; }
+.donut-val { font-size: 16px; font-weight: 700; color: var(--text); }
+.donut-lbl { font-family: 'JetBrains Mono', monospace; font-size: 8px; color: var(--text-3); }
+.donut-legend { display: flex; flex-direction: column; gap: 7px; flex: 1; }
+.dl-item { display: flex; align-items: center; gap: 7px; font-size: 11px; color: var(--text-2); }
+.dl-dot { width: 8px; height: 8px; border-radius: 2px; flex-shrink: 0; }
+.dl-val { margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-3); }
+
+/* ACTIVITY LOG */
+.log-list { display: flex; flex-direction: column; max-height: 300px; overflow-y: auto; }
+.log-item { display: flex; align-items: flex-start; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.log-item:last-child { border-bottom: none; }
+.log-icon { width: 26px; height: 26px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 11px; flex-shrink: 0; margin-top: 1px; }
+.li-cyan { background: var(--cyan-bg); }
+.li-green { background: var(--green-bg); }
+.li-amber { background: var(--amber-bg); }
+.li-rose { background: var(--rose-bg); }
+.li-purple { background: var(--purple-bg); }
+.log-body { flex: 1; }
+.log-text { font-size: 12px; color: var(--text-2); line-height: 1.5; }
+.log-text strong { color: var(--text); font-weight: 500; }
+.log-meta { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--text-3); margin-top: 2px; display: flex; gap: 10px; }
+.log-time { white-space: nowrap; }
+
+/* REPORTS */
+.reports-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
+.report-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; cursor: pointer; transition: all 0.2s; }
+.report-card:hover { border-color: var(--cyan); background: var(--s2); }
+.rc-icon { font-size: 24px; margin-bottom: 10px; }
+.rc-title { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 3px; }
+.rc-desc { font-size: 11px; color: var(--text-3); line-height: 1.6; margin-bottom: 12px; }
+.rc-meta { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-3); display: flex; justify-content: space-between; }
+.rc-status { color: var(--green); }
+
+/* SETTINGS */
+.settings-section { margin-bottom: 24px; }
+.ss-title { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.ss-title::before { content: '//'; font-family: 'JetBrains Mono', monospace; color: var(--cyan); font-size: 11px; }
+.setting-row { display: flex; align-items: center; justify-content: space-between; padding: 11px 0; border-bottom: 1px solid var(--line); }
+.setting-row:last-child { border-bottom: none; }
+.sr-left {}
+.sr-label { font-size: 13px; color: var(--text); font-weight: 400; }
+.sr-sub { font-size: 11px; color: var(--text-3); margin-top: 2px; font-family: 'JetBrains Mono', monospace; }
+.toggle { width: 38px; height: 20px; background: var(--s3); border-radius: 10px; cursor: pointer; transition: background 0.2s; position: relative; flex-shrink: 0; border: 1px solid var(--line-m); }
+.toggle.on { background: var(--cyan); border-color: var(--cyan); }
+.toggle::after { content: ''; position: absolute; width: 14px; height: 14px; background: var(--text-3); border-radius: 50%; top: 2px; left: 2px; transition: all 0.2s; }
+.toggle.on::after { background: #080C12; transform: translateX(18px); }
+.sr-input { padding: 6px 10px; background: var(--s2); border: 1px solid var(--line-m); border-radius: var(--r-sm); font-size: 12px; color: var(--text); font-family: 'JetBrains Mono', monospace; outline: none; min-width: 140px; transition: border-color 0.15s; }
+.sr-input:focus { border-color: var(--cyan); }
+.sr-select { padding: 6px 10px; background: var(--s2); border: 1px solid var(--line-m); border-radius: var(--r-sm); font-size: 12px; color: var(--text); font-family: 'Space Grotesk', sans-serif; outline: none; cursor: pointer; }
+.danger-zone { background: var(--rose-bg); border: 1px solid rgba(255,75,110,0.2); border-radius: var(--r); padding: 16px; }
+.dz-title { font-size: 12px; font-weight: 600; color: var(--rose); margin-bottom: 8px; font-family: 'JetBrains Mono', monospace; }
+.dz-desc { font-size: 12px; color: var(--text-3); margin-bottom: 14px; line-height: 1.6; }
+.dz-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* MODAL */
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 200; display: none; align-items: center; justify-content: center; padding: 16px; backdrop-filter: blur(4px); }
+.modal-overlay.open { display: flex; }
+.modal { background: var(--s2); border: 1px solid var(--line-m); border-radius: var(--r); max-width: 480px; width: 100%; animation: fadeUp 0.3s cubic-bezier(0.16,1,0.3,1); }
+.modal-header { padding: 16px 20px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
+.modal-title { font-size: 14px; font-weight: 600; }
+.modal-close { background: none; border: none; color: var(--text-3); font-size: 18px; cursor: pointer; line-height: 1; transition: color 0.15s; }
+.modal-close:hover { color: var(--text); }
+.modal-body { padding: 20px; }
+.modal-field { margin-bottom: 14px; }
+.modal-field label { display: block; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-3); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.8px; }
+.modal-field input, .modal-field select, .modal-field textarea {
+  width: 100%; padding: 9px 12px; background: var(--s3); border: 1px solid var(--line-m);
+  border-radius: var(--r-sm); font-size: 13px; color: var(--text); font-family: 'Space Grotesk', sans-serif;
+  outline: none; transition: border-color 0.15s;
+}
+.modal-field input:focus, .modal-field select:focus, .modal-field textarea:focus { border-color: var(--cyan); }
+.modal-field textarea { resize: vertical; min-height: 70px; line-height: 1.6; }
+.modal-actions { display: flex; gap: 8px; justify-content: flex-end; padding: 14px 20px; border-top: 1px solid var(--line); }
+
+/* TOAST */
+.toast { position: fixed; bottom: 20px; right: 20px; background: var(--s3); color: var(--text); border: 1px solid var(--line-m); padding: 10px 16px; border-radius: var(--r); font-size: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.4); transform: translateY(60px); opacity: 0; transition: all 0.3s cubic-bezier(0.16,1,0.3,1); z-index: 999; display: flex; align-items: center; gap: 8px; font-family: 'JetBrains Mono', monospace; }
+.toast.show { transform: translateY(0); opacity: 1; }
+
+/* TWO-COL UTIL */
+.two-col { display: grid; grid-template-columns: 3fr 1fr; gap: 14px; margin-bottom: 16px; }
+.three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-bottom: 16px; }
+
+/* FLAGGED */
+.flag-item { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); align-items: flex-start; }
+.flag-item:last-child { border-bottom: none; }
+.flag-num { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--text-3); width: 18px; flex-shrink: 0; padding-top: 2px; }
+.flag-body { flex: 1; }
+.flag-title { font-size: 12px; font-weight: 500; color: var(--text); margin-bottom: 2px; }
+.flag-desc { font-size: 11px; color: var(--text-3); margin-bottom: 6px; }
+.flag-footer { display: flex; gap: 6px; }
+
+/* REVENUE TABLE */
+.rev-row { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.rev-row:last-child { border-bottom: none; }
+.rev-label { font-size: 12px; color: var(--text-2); flex: 1; }
+.rev-bar-wrap { flex: 2; background: var(--s3); border-radius: 2px; height: 5px; overflow: hidden; }
+.rev-bar { height: 100%; border-radius: 2px; }
+.rev-val { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-3); min-width: 70px; text-align: right; }
+
+@media(max-width:1200px) { .metrics-row{grid-template-columns:repeat(3,1fr);} .chart-row{grid-template-columns:1fr;} .three-col{grid-template-columns:1fr 1fr;} }
+@media(max-width:900px) { .two-col{grid-template-columns:1fr;} .reports-grid{grid-template-columns:1fr;} }
+@media(max-width:768px) {
+  .sidebar{width:52px;} .sb-wordmark,.sb-uname,.sb-urole,.sb-section,.sb-badge,.sb-admin-chip,.admin-label{display:none;}
+  .sb-item{padding:10px;justify-content:center;} .sb-item svg{margin:0;}
+  .sb-user,.sb-logo{justify-content:center;}
+  .main{margin-left:52px;} .content{padding:14px;} .topbar{padding:0 14px;}
+  .metrics-row{grid-template-columns:repeat(2,1fr);}
+}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sb-logo" onclick="window.location.href='houselink-landing.html'">
+    <div class="sb-logo-mark"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></div>
+    <span class="sb-wordmark">House<em>Link</em></span>
+  </div>
+  <div class="sb-admin-chip">
+    <div class="admin-dot"></div>
+    <span class="admin-label">Super Admin</span>
+  </div>
+  <div class="sb-user">
+    <div class="sb-avatar">SA</div>
+    <div><div class="sb-uname">System Admin</div><div class="sb-urole">super_admin@houselink.ng</div></div>
+  </div>
+
+  <nav class="sb-nav">
+    <div class="sb-section">// platform</div>
+    <div class="sb-item active" onclick="nav('dashboard',this)">
+      <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      <span>Dashboard</span>
+    </div>
+    <div class="sb-item" onclick="nav('users',this)">
+      <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <span>Users</span>
+      <span class="sb-badge badge-cyan">8,472</span>
+    </div>
+    <div class="sb-item" onclick="nav('listings',this)">
+      <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>Listings</span>
+      <span class="sb-badge badge-amber">23</span>
+    </div>
+    <div class="sb-item" onclick="nav('moderation',this)">
+      <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <span>Moderation</span>
+      <span class="sb-badge badge-rose">7</span>
+    </div>
+
+    <div class="sb-section">// finance</div>
+    <div class="sb-item" onclick="nav('revenue',this)">
+      <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      <span>Revenue</span>
+    </div>
+    <div class="sb-item" onclick="nav('subscriptions',this)">
+      <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      <span>Subscriptions</span>
+    </div>
+
+    <div class="sb-section">// system</div>
+    <div class="sb-item" onclick="nav('reports',this)">
+      <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      <span>Reports</span>
+    </div>
+    <div class="sb-item" onclick="nav('audit',this)">
+      <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <span>Audit Log</span>
+    </div>
+    <div class="sb-item" onclick="nav('settings',this)">
+      <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span>System Settings</span>
+    </div>
+  </nav>
+
+  <div class="sb-bottom">
+    <div class="sb-logout" onclick="window.location.href='houselink-signin.html'">
+      <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      <span>Sign Out</span>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+  <div class="topbar">
+    <div class="topbar-left">
+      <div class="topbar-title" id="topbarTitle">Dashboard</div>
+      <div class="topbar-breadcrumb" id="topbarBc">/ platform / overview</div>
+    </div>
+    <div class="topbar-right">
+      <div class="live-badge"><div class="live-dot"></div>LIVE</div>
+      <div class="tb-search">
+        <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input placeholder="Search users, listings, IDs…"/>
+      </div>
+      <div class="tb-icon">🔔<div class="notif-dot"></div></div>
+      <div class="tb-icon" onclick="openModal('adminModal')">⚡</div>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- ── DASHBOARD ── -->
+    <div class="page active" id="page-dashboard">
+      <div class="page-header">
+        <div class="ph-left">
+          <div class="ph-title">Platform Overview</div>
+          <div class="ph-sub">// real-time · updated 10s ago · March 21, 2026</div>
+        </div>
+        <div class="ph-actions">
+          <button class="btn-ghost" onclick="showToast('📊 Exporting report…')">Export CSV</button>
+          <button class="btn-primary" onclick="nav('moderation',null)">Review Flags (7)</button>
+        </div>
+      </div>
+
+      <div class="metrics-row">
+        <div class="kpi cyan">
+          <div class="kpi-label">Total Users</div>
+          <div class="kpi-val">8,472</div>
+          <div class="kpi-sub"><span class="kpi-up">↑ 14%</span> vs last month</div>
+          <div class="kpi-icon">👥</div>
+        </div>
+        <div class="kpi green">
+          <div class="kpi-label">Active Listings</div>
+          <div class="kpi-val">12,401</div>
+          <div class="kpi-sub"><span class="kpi-up">↑ 8%</span> vs last month</div>
+          <div class="kpi-icon">🏠</div>
+        </div>
+        <div class="kpi amber">
+          <div class="kpi-label">Monthly Revenue</div>
+          <div class="kpi-val">₦8.4M</div>
+          <div class="kpi-sub"><span class="kpi-up">↑ 22%</span> vs last month</div>
+          <div class="kpi-icon">💰</div>
+        </div>
+        <div class="kpi rose">
+          <div class="kpi-label">Pending Review</div>
+          <div class="kpi-val">23</div>
+          <div class="kpi-sub"><span class="kpi-dn">↑ 4</span> since yesterday</div>
+          <div class="kpi-icon">⚠️</div>
+        </div>
+        <div class="kpi purple">
+          <div class="kpi-label">Deals Closed</div>
+          <div class="kpi-val">8,210</div>
+          <div class="kpi-sub"><span class="kpi-up">↑ 31%</span> all time</div>
+          <div class="kpi-icon">🤝</div>
+        </div>
+      </div>
+
+      <div class="chart-row">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><div class="card-title-dot" style="background:var(--cyan)"></div>New Users — Last 7 Days</div>
+            <div class="card-action" onclick="nav('users',null)">view_all →</div>
+          </div>
+          <div class="card-body">
+            <div class="sparkline">
+              <div class="spark-col"><div class="spark-bar" style="height:52%"></div><div class="spark-lbl">Mon</div></div>
+              <div class="spark-col"><div class="spark-bar" style="height:68%"></div><div class="spark-lbl">Tue</div></div>
+              <div class="spark-col"><div class="spark-bar" style="height:44%"></div><div class="spark-lbl">Wed</div></div>
+              <div class="spark-col"><div class="spark-bar hl" style="height:91%"></div><div class="spark-lbl">Thu</div></div>
+              <div class="spark-col"><div class="spark-bar" style="height:78%"></div><div class="spark-lbl">Fri</div></div>
+              <div class="spark-col"><div class="spark-bar" style="height:62%"></div><div class="spark-lbl">Sat</div></div>
+              <div class="spark-col"><div class="spark-bar" style="height:35%"></div><div class="spark-lbl">Sun</div></div>
+            </div>
+            <div style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text-3);">Peak: Thu 247 new signups · Avg: 183/day · Total this week: <span style="color:var(--cyan)">1,281</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title"><div class="card-title-dot" style="background:var(--purple)"></div>User Breakdown</div></div>
+          <div class="card-body">
+            <div class="donut-wrap">
+              <div class="donut" style="background:conic-gradient(var(--cyan) 0% 54%, var(--green) 54% 82%, var(--amber) 82% 100%)">
+                <div class="donut-inner"><div class="donut-val">8.4K</div><div class="donut-lbl">USERS</div></div>
+              </div>
+              <div class="donut-legend">
+                <div class="dl-item"><div class="dl-dot" style="background:var(--cyan)"></div>Tenants<div class="dl-val">4,575</div></div>
+                <div class="dl-item"><div class="dl-dot" style="background:var(--green)"></div>Landlords<div class="dl-val">2,362</div></div>
+                <div class="dl-item"><div class="dl-dot" style="background:var(--amber)"></div>Agents<div class="dl-val">1,535</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-header"><div class="card-title"><div class="card-title-dot" style="background:var(--rose)"></div>Pending Listing Reviews</div><div class="card-action" onclick="nav('listings',null)">view_all →</div></div>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>#ID</th><th>Property</th><th>Owner</th><th>City</th><th>Price</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="pendingListingsTbl"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title"><div class="card-title-dot" style="background:var(--amber)"></div>System Alerts</div></div>
+          <div class="card-body" style="padding:0 16px;">
+            <div class="log-list">
+              <div class="flag-item"><div class="flag-num">01</div><div class="flag-body"><div class="flag-title" style="color:var(--rose)">Duplicate listing detected</div><div class="flag-desc">Listing #HL-0821 matches #HL-0634 — same address, different owner.</div><div class="flag-footer"><button class="td-btn reject" onclick="showToast('🔍 Opening investigation…')">Investigate</button></div></div></div>
+              <div class="flag-item"><div class="flag-num">02</div><div class="flag-body"><div class="flag-title" style="color:var(--amber)">Unusual login activity</div><div class="flag-desc">User #U-2291 logged in from 4 different IPs in 2 hours.</div><div class="flag-footer"><button class="td-btn warn" onclick="showToast('🔒 Account flagged for review.')">Flag Account</button></div></div></div>
+              <div class="flag-item"><div class="flag-num">03</div><div class="flag-body"><div class="flag-title" style="color:var(--amber)">High refund requests</div><div class="flag-desc">3 Pro plan refund requests in 24h from different users.</div><div class="flag-footer"><button class="td-btn" onclick="nav('revenue',null)">View Finance →</button></div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── USERS ── -->
+    <div class="page" id="page-users">
+      <div class="page-header">
+        <div class="ph-left"><div class="ph-title">User Management</div><div class="ph-sub">// 8,472 registered users · 312 online now</div></div>
+        <div class="ph-actions">
+          <button class="btn-ghost" onclick="showToast('📊 Exporting user data…')">Export</button>
+          <button class="btn-primary" onclick="openModal('addUserModal')">+ Invite Admin</button>
+        </div>
+      </div>
+      <div class="three-col" style="margin-bottom:16px;">
+        <div class="kpi cyan" style="margin:0"><div class="kpi-label">Total Users</div><div class="kpi-val" style="font-size:18px">8,472</div><div class="kpi-sub"><span class="kpi-up">↑ 14%</span> this month</div></div>
+        <div class="kpi green" style="margin:0"><div class="kpi-label">Online Now</div><div class="kpi-val" style="font-size:18px">312</div><div class="kpi-sub"><span style="color:var(--green)">●</span> live count</div></div>
+        <div class="kpi rose" style="margin:0"><div class="kpi-label">Banned Users</div><div class="kpi-val" style="font-size:18px">14</div><div class="kpi-sub">2 pending review</div></div>
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;">
+        <input style="padding:7px 12px;background:var(--s2);border:1px solid var(--line-m);border-radius:var(--r-sm);font-size:12px;color:var(--text);font-family:'Space Grotesk',sans-serif;outline:none;min-width:220px;" placeholder="Search by name, email, phone…" oninput="filterUsers(this.value)"/>
+        <select onchange="filterUserRole(this.value)" style="padding:7px 10px;background:var(--s2);border:1px solid var(--line-m);border-radius:var(--r-sm);font-size:12px;color:var(--text);font-family:'Space Grotesk',sans-serif;outline:none;cursor:pointer;"><option value="">All Roles</option><option>Tenant</option><option>Landlord</option><option>Admin</option></select>
+        <select style="padding:7px 10px;background:var(--s2);border:1px solid var(--line-m);border-radius:var(--r-sm);font-size:12px;color:var(--text);font-family:'Space Grotesk',sans-serif;outline:none;cursor:pointer;"><option>All Status</option><option>Active</option><option>Banned</option><option>Unverified</option></select>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-title"><div class="card-title-dot" style="background:var(--cyan)"></div>All Users</div><div class="card-action" id="userCount">Showing 8 of 8,472</div></div>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>User ID</th><th>Name</th><th>Role</th><th>Phone</th><th>Joined</th><th>Listings</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="usersTbl"></tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <!-- ── LISTINGS ── -->
+    <div class="page" id="page-listings">
+      <div class="page-header">
+        <div class="ph-left"><div class="ph-title">Listing Management</div><div class="ph-sub">// 12,401 total · 23 pending review · 45 flagged</div></div>
+        <div class="ph-actions">
+          <button class="btn-ghost" onclick="showToast('📊 Exporting listing data…')">Export</button>
+          <button class="btn-primary" onclick="showToast('✅ All pending listings approved!')">Approve All Pending</button>
+        </div>
+      </div>
+      <div class="three-col" style="margin-bottom:16px;">
+        <div class="kpi green" style="margin:0"><div class="kpi-label">Active Listings</div><div class="kpi-val" style="font-size:18px">12,401</div></div>
+        <div class="kpi amber" style="margin:0"><div class="kpi-label">Pending Review</div><div class="kpi-val" style="font-size:18px">23</div></div>
+        <div class="kpi rose" style="margin:0"><div class="kpi-label">Flagged / Removed</div><div class="kpi-val" style="font-size:18px">45</div></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-title"><div class="card-title-dot" style="background:var(--amber)"></div>Listings Queue</div></div>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>#ID</th><th>Property</th><th>Owner</th><th>City</th><th>Type</th><th>Price</th><th>Submitted</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="listingsTbl"></tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <!-- ── MODERATION ── -->
+    <div class="page" id="page-moderation">
+      <div class="page-header">
+        <div class="ph-left"><div class="ph-title">Content Moderation</div><div class="ph-sub">// 7 open flags · 2 urgent · last reviewed 4h ago</div></div>
+        <div class="ph-actions">
+          <button class="btn-danger" onclick="showToast('🧹 Clearing all resolved flags…')">Clear Resolved</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-title"><div class="card-title-dot" style="background:var(--rose)"></div>Flagged Content</div></div>
+        <div class="card-body" style="padding:0 16px;">
+          <div id="flagList"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── REVENUE ── -->
+    <div class="page" id="page-revenue">
+      <div class="page-header">
+        <div class="ph-left"><div class="ph-title">Revenue & Finance</div><div class="ph-sub">// financial_year_2026 · NGN</div></div>
+        <div class="ph-actions"><button class="btn-ghost" onclick="showToast('📊 Finance report exported.')">Export Report</button></div>
+      </div>
+      <div class="metrics-row" style="grid-template-columns:repeat(4,1fr);">
+        <div class="kpi green"><div class="kpi-label">MRR</div><div class="kpi-val">₦8.4M</div><div class="kpi-sub"><span class="kpi-up">↑ 22%</span></div><div class="kpi-icon">📈</div></div>
+        <div class="kpi cyan"><div class="kpi-label">ARR (proj.)</div><div class="kpi-val">₦100M</div><div class="kpi-sub">on current trajectory</div><div class="kpi-icon">📊</div></div>
+        <div class="kpi amber"><div class="kpi-label">Churn Rate</div><div class="kpi-val">3.2%</div><div class="kpi-sub"><span class="kpi-up">↓ 0.4%</span> improved</div><div class="kpi-icon">📉</div></div>
+        <div class="kpi purple"><div class="kpi-label">ARPU</div><div class="kpi-val">₦23K</div><div class="kpi-sub">avg revenue / user</div><div class="kpi-icon">💎</div></div>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <div class="card-header"><div class="card-title"><div class="card-title-dot" style="background:var(--green)"></div>Revenue by Plan — Last 6 Months</div></div>
+          <div class="card-body">
+            <div class="sparkline" style="height:110px">
+              <div class="spark-col"><div class="spark-bar" style="height:55%"></div><div class="spark-lbl">Oct</div></div>
+              <div class="spark-col"><div class="spark-bar" style="height:63%"></div><div class="spark-lbl">Nov</div></div>
+              <div class="spark-col"><div class="spark-bar" style="height:70%"></div><div class="spark-lbl">Dec</div></div>
+              <div class="spark-col"><div class="spark-bar" style="height:79%"></div><div class="spark-lbl">Jan</div></div>
+              <div class="spark-col"><div class="spark-bar" style="height:88%"></div><div class="spark-lbl">Feb</div></div>
+              <div class="spark-col"><div class="spark-bar hl" style="height:100%"></div><div class="spark-lbl">Mar</div></div>
+            </div>
+            <div style="margin-top:14px;">
+              <div class="rev-row"><div class="rev-label">Agency Plan (₦45K/mo)</div><div class="rev-bar-wrap"><div class="rev-bar" style="width:62%;background:var(--amber)"></div></div><div class="rev-val">₦5,220,000</div></div>
+              <div class="rev-row"><div class="rev-label">Pro Plan (₦15K/mo)</div><div class="rev-bar-wrap"><div class="rev-bar" style="width:31%;background:var(--cyan)"></div></div><div class="rev-val">₦2,610,000</div></div>
+              <div class="rev-row"><div class="rev-label">Featured Listings (one-off)</div><div class="rev-bar-wrap"><div class="rev-bar" style="width:7%;background:var(--purple)"></div></div><div class="rev-val">₦588,000</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title"><div class="card-title-dot" style="background:var(--amber)"></div>Top Revenue Accounts</div></div>
+          <div class="card-body" style="padding:0 16px;">
+            <div class="rev-row"><div class="rev-label">Landmark Properties Ltd</div><div class="rev-val" style="color:var(--green)">₦1.8M</div></div>
+            <div class="rev-row"><div class="rev-label">Realtors Nigeria Group</div><div class="rev-val" style="color:var(--green)">₦1.2M</div></div>
+            <div class="rev-row"><div class="rev-label">HousePoint Agency</div><div class="rev-val" style="color:var(--green)">₦960K</div></div>
+            <div class="rev-row"><div class="rev-label">Babatunde Mustapha</div><div class="rev-val" style="color:var(--green)">₦720K</div></div>
+            <div class="rev-row"><div class="rev-label">Prime Homes Abuja</div><div class="rev-val" style="color:var(--green)">₦540K</div></div>
+            <div class="rev-row"><div class="rev-label">Chidi Nwosu Properties</div><div class="rev-val" style="color:var(--green)">₦360K</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SUBSCRIPTIONS ── -->
+    <div class="page" id="page-subscriptions">
+      <div class="page-header">
+        <div class="ph-left"><div class="ph-title">Subscription Management</div><div class="ph-sub">// active_plans · churn_analysis · upgrades</div></div>
+      </div>
+      <div class="three-col" style="margin-bottom:16px;">
+        <div class="kpi green" style="margin:0"><div class="kpi-label">Starter (Free)</div><div class="kpi-val" style="font-size:18px">5,841</div><div class="kpi-sub">68.9% of landlords</div></div>
+        <div class="kpi cyan" style="margin:0"><div class="kpi-label">Pro (₦15K/mo)</div><div class="kpi-val" style="font-size:18px">1,874</div><div class="kpi-sub"><span class="kpi-up">↑ 12%</span> this month</div></div>
+        <div class="kpi amber" style="margin:0"><div class="kpi-label">Agency (₦45K/mo)</div><div class="kpi-val" style="font-size:18px">116</div><div class="kpi-sub"><span class="kpi-up">↑ 4</span> this week</div></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-title"><div class="card-title-dot" style="background:var(--cyan)"></div>Recent Subscription Events</div></div>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>User ID</th><th>Name</th><th>Event</th><th>From</th><th>To</th><th>Amount</th><th>Date</th><th>Actions</th></tr></thead>
+          <tbody>
+            <tr><td class="td-mono">#U-2841</td><td class="td-name">Babatunde Mustapha</td><td><span class="sp sp-verified">Upgraded</span></td><td>Pro</td><td>Agency</td><td class="td-price">+₦30,000</td><td class="td-mono">Today</td><td><div class="td-actions"><button class="td-btn" onclick="showToast('📄 Invoice opened.')">Invoice</button></div></td></tr>
+            <tr><td class="td-mono">#U-1192</td><td class="td-name">Prime Homes Abuja</td><td><span class="sp sp-active">Renewed</span></td><td>Agency</td><td>Agency</td><td class="td-price">₦45,000</td><td class="td-mono">Today</td><td><div class="td-actions"><button class="td-btn" onclick="showToast('📄 Invoice opened.')">Invoice</button></div></td></tr>
+            <tr><td class="td-mono">#U-0987</td><td class="td-name">Ngozi Adeyemi</td><td><span class="sp sp-pending">Trial Started</span></td><td>Starter</td><td>Pro Trial</td><td class="td-price">₦0</td><td class="td-mono">Yesterday</td><td><div class="td-actions"><button class="td-btn" onclick="showToast('📋 Trial details opened.')">View</button></div></td></tr>
+            <tr><td class="td-mono">#U-3312</td><td class="td-name">Chidi Nwosu</td><td><span class="sp sp-banned">Cancelled</span></td><td>Pro</td><td>Starter</td><td class="td-price">-₦15,000</td><td class="td-mono">2 days ago</td><td><div class="td-actions"><button class="td-btn" onclick="showToast('📧 Win-back email sent.')">Win Back</button></div></td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <!-- ── REPORTS ── -->
+    <div class="page" id="page-reports">
+      <div class="page-header">
+        <div class="ph-left"><div class="ph-title">Reports & Analytics</div><div class="ph-sub">// generate · schedule · export</div></div>
+        <div class="ph-actions"><button class="btn-primary" onclick="showToast('⚙️ Generating custom report…')">Generate Custom Report</button></div>
+      </div>
+      <div class="reports-grid">
+        <div class="report-card" onclick="showToast('📊 Generating Platform Growth Report…')"><div class="rc-icon">📈</div><div class="rc-title">Platform Growth Report</div><div class="rc-desc">User acquisition, retention rates, daily active users, and growth trends across all markets.</div><div class="rc-meta"><span>Last generated: 2h ago</span><span class="rc-status">Ready</span></div></div>
+        <div class="report-card" onclick="showToast('💰 Generating Revenue Report…')"><div class="rc-icon">💰</div><div class="rc-title">Revenue & Finance Report</div><div class="rc-desc">MRR breakdown, plan performance, churn, ARPU, refunds, and projected ARR.</div><div class="rc-meta"><span>Last generated: Today</span><span class="rc-status">Ready</span></div></div>
+        <div class="report-card" onclick="showToast('🏠 Generating Listings Report…')"><div class="rc-icon">🏠</div><div class="rc-title">Listings Performance Report</div><div class="rc-desc">Top-performing listings, city distribution, property type breakdown, and average time-to-close.</div><div class="rc-meta"><span>Last generated: Yesterday</span><span class="rc-status">Ready</span></div></div>
+        <div class="report-card" onclick="showToast('👥 Generating User Report…')"><div class="rc-icon">👥</div><div class="rc-title">User Behaviour Report</div><div class="rc-desc">Session duration, feature usage, search patterns, and conversion funnels from visitor to deal.</div><div class="rc-meta"><span>Last generated: 6h ago</span><span class="rc-status">Ready</span></div></div>
+        <div class="report-card" onclick="showToast('🚨 Generating Moderation Report…')"><div class="rc-icon">🚨</div><div class="rc-title">Moderation & Safety Report</div><div class="rc-desc">Flagged content, fraud detection hits, banned accounts, and content policy violations.</div><div class="rc-meta"><span>Last generated: 1 day ago</span><span class="rc-status">Ready</span></div></div>
+        <div class="report-card" onclick="showToast('🌍 Generating Geo Report…')"><div class="rc-icon">🌍</div><div class="rc-title">Geographic Distribution Report</div><div class="rc-desc">User density and listing concentration by state, city, and neighbourhood across Nigeria.</div><div class="rc-meta"><span>Last generated: 3 days ago</span><span class="rc-status">Ready</span></div></div>
+      </div>
+    </div>
+
+    <!-- ── AUDIT LOG ── -->
+    <div class="page" id="page-audit">
+      <div class="page-header">
+        <div class="ph-left"><div class="ph-title">Audit Log</div><div class="ph-sub">// immutable · all admin actions recorded</div></div>
+        <div class="ph-actions"><button class="btn-ghost" onclick="showToast('📁 Exporting full audit log…')">Export Log</button></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-title"><div class="card-title-dot" style="background:var(--purple)"></div>Admin Action Log</div><div class="card-action">Showing last 100 entries</div></div>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Timestamp</th><th>Admin</th><th>Action</th><th>Target</th><th>IP Address</th><th>Result</th></tr></thead>
+          <tbody id="auditTbl"></tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <!-- ── SETTINGS ── -->
+    <div class="page" id="page-settings">
+      <div class="page-header">
+        <div class="ph-left"><div class="ph-title">System Settings</div><div class="ph-sub">// platform_config · danger_zone</div></div>
+        <div class="ph-actions"><button class="btn-primary" onclick="showToast('✅ Settings saved successfully.')">Save Changes</button></div>
+      </div>
+      <div class="two-col">
+        <div>
+          <div class="settings-section">
+            <div class="ss-title">Platform Configuration</div>
+            <div class="setting-row"><div class="sr-left"><div class="sr-label">Maintenance Mode</div><div class="sr-sub">Displays maintenance page to all non-admin users</div></div><div class="toggle" onclick="this.classList.toggle('on')"></div></div>
+            <div class="setting-row"><div class="sr-left"><div class="sr-label">New User Registrations</div><div class="sr-sub">Allow new accounts to be created</div></div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+            <div class="setting-row"><div class="sr-left"><div class="sr-label">Listing Auto-Approval</div><div class="sr-sub">Skip manual review for verified landlords</div></div><div class="toggle" onclick="this.classList.toggle('on')"></div></div>
+            <div class="setting-row"><div class="sr-left"><div class="sr-label">Email Notifications</div><div class="sr-sub">Send system emails for all events</div></div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+            <div class="setting-row"><div class="sr-left"><div class="sr-label">SMS Gateway</div><div class="sr-sub">Enable OTP and notification SMS sending</div></div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+            <div class="setting-row"><div class="sr-left"><div class="sr-label">Fraud Detection AI</div><div class="sr-sub">Auto-flag suspicious listings and users</div></div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+          </div>
+          <div class="settings-section">
+            <div class="ss-title">Platform Limits</div>
+            <div class="setting-row"><div class="sr-left"><div class="sr-label">Starter Plan Listing Cap</div><div class="sr-sub">Max listings per free account</div></div><input class="sr-input" value="2" type="number" style="max-width:100px"/></div>
+            <div class="setting-row"><div class="sr-left"><div class="sr-label">Pro Plan Listing Cap</div><div class="sr-sub">Max listings per Pro account</div></div><input class="sr-input" value="10" type="number" style="max-width:100px"/></div>
+            <div class="setting-row"><div class="sr-left"><div class="sr-label">Featured Listing Duration (days)</div><div class="sr-sub">How long a featured listing stays boosted</div></div><input class="sr-input" value="30" type="number" style="max-width:100px"/></div>
+            <div class="setting-row"><div class="sr-left"><div class="sr-label">Default Currency</div><div class="sr-sub">Platform base currency</div></div><select class="sr-select"><option>NGN — Nigerian Naira</option><option>USD — US Dollar</option><option>GHS — Ghanaian Cedi</option></select></div>
+            <div class="setting-row"><div class="sr-left"><div class="sr-label">OTP Expiry (minutes)</div><div class="sr-sub">How long OTP codes remain valid</div></div><input class="sr-input" value="5" type="number" style="max-width:100px"/></div>
+          </div>
+        </div>
+        <div>
+          <div class="settings-section">
+            <div class="ss-title">Admin Access</div>
+            <div class="setting-row"><div class="sr-left"><div class="sr-label">2FA for Admins</div><div class="sr-sub">Require two-factor auth for all admin logins</div></div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+            <div class="setting-row"><div class="sr-left"><div class="sr-label">Admin Audit Logging</div><div class="sr-sub">Log every admin action with timestamp and IP</div></div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+            <div class="setting-row"><div class="sr-left"><div class="sr-label">IP Allowlist</div><div class="sr-sub">Restrict admin panel to specific IPs</div></div><div class="toggle" onclick="this.classList.toggle('on')"></div></div>
+            <div class="setting-row"><div class="sr-left"><div class="sr-label">Session Timeout (hours)</div></div><input class="sr-input" value="8" type="number" style="max-width:80px"/></div>
+          </div>
+          <div class="settings-section">
+            <div class="ss-title">Danger Zone</div>
+            <div class="danger-zone">
+              <div class="dz-title">// IRREVERSIBLE ACTIONS</div>
+              <div class="dz-desc">These actions cannot be undone. Proceed only with explicit authorisation from the board.</div>
+              <div class="dz-actions">
+                <button class="btn-danger" onclick="showToast('⚠️ Purge requires board approval. Request sent.')">Purge All Inactive Users</button>
+                <button class="btn-danger" onclick="showToast('⚠️ Archive requires board approval. Request sent.')">Archive Old Listings</button>
+                <button class="btn-danger" onclick="showToast('🔴 Database reset requires two-admin confirmation.')">Reset Platform Data</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="addUserModal" onclick="closeModal('addUserModal',event)">
+  <div class="modal">
+    <div class="modal-header"><div class="modal-title">Invite Admin User</div><button class="modal-close" onclick="closeModal('addUserModal')">✕</button></div>
+    <div class="modal-body">
+      <div class="modal-field"><label>Full Name</label><input type="text" placeholder="e.g. Ifeoma Nwachukwu"/></div>
+      <div class="modal-field"><label>Email Address</label><input type="email" placeholder="admin@houselink.ng"/></div>
+      <div class="modal-field"><label>Role</label><select><option>Admin</option><option>Super Admin</option><option>Support Agent</option><option>Finance Admin</option></select></div>
+      <div class="modal-field"><label>Access Level</label><select><option>Read Only</option><option>Read & Write</option><option>Full Access</option></select></div>
+    </div>
+    <div class="modal-actions"><button class="btn-ghost" onclick="closeModal('addUserModal')">Cancel</button><button class="btn-primary" onclick="showToast('📧 Invite sent!');closeModal('addUserModal')">Send Invite</button></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="adminModal" onclick="closeModal('adminModal',event)">
+  <div class="modal">
+    <div class="modal-header"><div class="modal-title">⚡ Quick Actions</div><button class="modal-close" onclick="closeModal('adminModal')">✕</button></div>
+    <div class="modal-body">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <button class="btn-ghost" style="padding:12px;text-align:left;font-size:12px;" onclick="nav('moderation',null);closeModal('adminModal')">🚨 Review Flags (7)</button>
+        <button class="btn-ghost" style="padding:12px;text-align:left;font-size:12px;" onclick="nav('listings',null);closeModal('adminModal')">📋 Pending Listings (23)</button>
+        <button class="btn-ghost" style="padding:12px;text-align:left;font-size:12px;" onclick="openModal('addUserModal');closeModal('adminModal')">👤 Invite Admin</button>
+        <button class="btn-ghost" style="padding:12px;text-align:left;font-size:12px;" onclick="showToast('📊 Generating report…');closeModal('adminModal')">📊 Generate Report</button>
+        <button class="btn-ghost" style="padding:12px;text-align:left;font-size:12px;" onclick="nav('settings',null);closeModal('adminModal')">⚙️ System Settings</button>
+        <button class="btn-ghost" style="padding:12px;text-align:left;font-size:12px;" onclick="nav('audit',null);closeModal('adminModal')">🕐 Audit Log</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const pageLabels = {dashboard:'Dashboard',users:'User Management',listings:'Listing Management',moderation:'Content Moderation',revenue:'Revenue & Finance',subscriptions:'Subscriptions',reports:'Reports & Analytics',audit:'Audit Log',settings:'System Settings'};
+const pageBc = {dashboard:'/ platform / overview',users:'/ platform / users',listings:'/ platform / listings',moderation:'/ platform / moderation',revenue:'/ finance / revenue',subscriptions:'/ finance / subscriptions',reports:'/ system / reports',audit:'/ system / audit_log',settings:'/ system / config'};
+
+function nav(name, el) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  document.querySelectorAll('.sb-item').forEach(i=>i.classList.remove('active'));
+  if(el) el.classList.add('active');
+  document.getElementById('topbarTitle').textContent = pageLabels[name]||name;
+  document.getElementById('topbarBc').textContent = pageBc[name]||'';
+  if(name==='users') renderUsers(users);
+  if(name==='listings') renderListings();
+  if(name==='moderation') renderFlags();
+  if(name==='audit') renderAudit();
+  if(name==='dashboard') renderPendingListings();
+}
+
+/* DATA */
+const users = [
+  {id:'U-0001',name:'Adaeze Okonkwo',role:'Tenant',phone:'08012345678',joined:'Jan 2025',listings:0,status:'active',initials:'AO',color:'#0D9488'},
+  {id:'U-0042',name:'Babatunde Mustapha',role:'Landlord',phone:'08023456789',joined:'Feb 2025',listings:4,status:'active',initials:'BM',color:'#C9963A'},
+  {id:'U-0088',name:'Fatima El-Amin',role:'Tenant',phone:'08034567890',joined:'Mar 2025',listings:0,status:'active',initials:'FE',color:'#7C3AED'},
+  {id:'U-0103',name:'Kingsley Adekunle',role:'Landlord',phone:'08045678901',joined:'Mar 2025',listings:2,status:'active',initials:'KA',color:'#1E40AF'},
+  {id:'U-0215',name:'Ngozi Adeyemi',role:'Tenant',phone:'08056789012',joined:'Apr 2025',listings:0,status:'active',initials:'NA',color:'#B45309'},
+  {id:'U-0291',name:'Chidi Nwosu',role:'Landlord',phone:'08067890123',joined:'May 2025',listings:6,status:'banned',initials:'CN',color:'#B91C1C'},
+  {id:'U-0312',name:'System Admin',role:'Admin',phone:'N/A',joined:'Jan 2025',listings:0,status:'active',initials:'SA',color:'#00D4FF'},
+  {id:'U-0445',name:'Emeka Okafor',role:'Landlord',phone:'08089012345',joined:'Jun 2025',listings:1,status:'pending',initials:'EO',color:'#059669'},
+];
+
+const listings_data = [
+  {id:'HL-1201',title:'5-Bed Duplex with Pool',owner:'Babatunde Mustapha',city:'Lekki, Lagos',type:'House',price:'₦180M',submitted:'Today',status:'pending'},
+  {id:'HL-1198',title:'3-Bed Apartment, VI',owner:'Ngozi Adeyemi',city:'Victoria Island, Lagos',type:'Apartment',price:'₦4.5M/yr',submitted:'Today',status:'pending'},
+  {id:'HL-1195',title:'Commercial Space, Ikeja',owner:'Emeka Okafor',city:'Ikeja, Lagos',type:'Commercial',price:'₦6M/yr',submitted:'Yesterday',status:'review'},
+  {id:'HL-1188',title:'Land Plot, Ibeju-Lekki',owner:'Kingsley Adekunle',city:'Lekki, Lagos',type:'Land',price:'₦18M',submitted:'2d ago',status:'pending'},
+  {id:'HL-1172',title:'2-Bed Apartment, Wuse',owner:'Chidi Nwosu',city:'Wuse II, Abuja',type:'Apartment',price:'₦3.2M/yr',submitted:'3d ago',status:'review'},
+  {id:'HL-1160',title:'Detached Bungalow, GRA',owner:'Babatunde Mustapha',city:'Port Harcourt',type:'House',price:'₦65M',submitted:'4d ago',status:'active'},
+];
+
+const flags_data = [
+  {id:'FL-001',severity:'rose',icon:'🚨',title:'Fraudulent listing reported',prop:'HL-0821 · 5-Bed Duplex, Lekki',reporter:'Adaeze Okonkwo · 3 reports',desc:'Multiple users report this listing uses stolen photos and a fake address. Possible advance-fee fraud.',actions:['Remove Listing','Ban Owner','Dismiss']},
+  {id:'FL-002',severity:'rose',icon:'🔴',title:'Duplicate property listing',prop:'HL-0821 matches HL-0634',reporter:'System · Auto-detected',desc:'Same address and description detected across two listings by different owners. One may be fraudulent.',actions:['Merge Listings','Remove Duplicate','Investigate']},
+  {id:'FL-003',severity:'amber',icon:'⚠️',title:'Misleading price advertised',prop:'HL-1015 · 3-Bed Flat, VI',reporter:'Fatima El-Amin',desc:'Listing price shown as ₦800K but landlord demanded ₦2.1M during viewing. Classic bait pricing.',actions:['Warn Owner','Update Listing','Dismiss']},
+  {id:'FL-004',severity:'amber',icon:'⚠️',title:'Unverified agent impersonation',prop:'User #U-3341',reporter:'Kingsley Adekunle',desc:'User claiming to be a licensed estate agent without providing credentials. Using another agent\'s logo.',actions:['Request Credentials','Suspend Account','Dismiss']},
+  {id:'FL-005',severity:'purple',icon:'🔵',title:'Spam enquiries detected',prop:'User #U-4482',reporter:'System · Auto-detected',desc:'User sent 47 identical enquiry messages in 2 hours. Possible spam bot or scraper.',actions:['Rate Limit User','Ban Account','Dismiss']},
+  {id:'FL-006',severity:'amber',icon:'⚠️',title:'Photo copyright violation',prop:'HL-1133 · Commercial Space',reporter:'Lagos Realty Associates',desc:'Listing photos are watermarked stock images from Shutterstock used without license.',actions:['Remove Photos','Warn Owner','Dismiss']},
+  {id:'FL-007',severity:'purple',icon:'🔵',title:'Incorrect location data',prop:'HL-0994 · Land Plot',reporter:'Emeka Okafor',desc:'Map pin placed 4km away from actual property location. Could be intentional misdirection.',actions:['Correct Location','Contact Owner','Dismiss']},
+];
+
+const audit_data = [
+  {time:'2026-03-21 14:32:07',admin:'Super Admin',action:'APPROVED_LISTING',target:'HL-1188',ip:'197.210.84.32',result:'success'},
+  {time:'2026-03-21 14:28:41',admin:'Super Admin',action:'BANNED_USER',target:'U-0291 (Chidi Nwosu)',ip:'197.210.84.32',result:'success'},
+  {time:'2026-03-21 13:55:12',admin:'Super Admin',action:'REMOVED_LISTING',target:'HL-0799',ip:'197.210.84.32',result:'success'},
+  {time:'2026-03-21 13:40:08',admin:'Super Admin',action:'UPDATED_PLAN_LIMIT',target:'Pro Plan → 10 listings',ip:'197.210.84.32',result:'success'},
+  {time:'2026-03-21 12:11:33',admin:'Super Admin',action:'EXPORTED_REPORT',target:'revenue_q1_2026.csv',ip:'197.210.84.32',result:'success'},
+  {time:'2026-03-21 11:47:52',admin:'Super Admin',action:'INVITED_ADMIN',target:'ifeoma@houselink.ng',ip:'197.210.84.32',result:'success'},
+  {time:'2026-03-21 10:20:19',admin:'Super Admin',action:'DISMISSED_FLAG',target:'FL-008 · Spam report',ip:'197.210.84.32',result:'success'},
+  {time:'2026-03-20 18:09:41',admin:'Super Admin',action:'APPROVED_LISTING',target:'HL-1172',ip:'197.210.84.32',result:'success'},
+  {time:'2026-03-20 16:33:27',admin:'Super Admin',action:'SENT_WARNING',target:'U-0215 (Ngozi Adeyemi)',ip:'197.210.84.32',result:'success'},
+  {time:'2026-03-20 14:07:05',admin:'Super Admin',action:'TOGGLED_FEATURE',target:'fraud_detection = ON',ip:'197.210.84.32',result:'success'},
+];
+
+/* RENDERERS */
+function renderPendingListings() {
+  const tbody = document.getElementById('pendingListingsTbl');
+  if(!tbody) return;
+  tbody.innerHTML = listings_data.filter(l=>l.status==='pending').slice(0,5).map(l=>`
+    <tr>
+      <td class="td-mono">${l.id}</td>
+      <td class="td-name">${l.title}</td>
+      <td>${l.owner}</td>
+      <td>${l.city}</td>
+      <td class="td-price">${l.price}</td>
+      <td><span class="sp ${l.status==='pending'?'sp-pending':l.status==='review'?'sp-review':'sp-active'}">${l.status}</span></td>
+      <td><div class="td-actions">
+        <button class="td-btn approve" onclick="showToast('✅ Listing approved & published.')">Approve</button>
+        <button class="td-btn reject" onclick="showToast('❌ Listing rejected.')">Reject</button>
+      </div></td>
+    </tr>`).join('');
+}
+
+function renderUsers(data) {
+  const tbody = document.getElementById('usersTbl');
+  if(!tbody) return;
+  tbody.innerHTML = data.map(u=>`
+    <tr>
+      <td class="td-mono">#${u.id}</td>
+      <td><div style="display:flex;align-items:center;gap:8px">
+        <div class="td-avatar" style="background:${u.color}">${u.initials}</div>
+        <span class="td-name">${u.name}</span>
+      </div></td>
+      <td><span class="rb rb-${u.role.toLowerCase()}">${u.role}</span></td>
+      <td class="td-mono">${u.phone}</td>
+      <td class="td-mono">${u.joined}</td>
+      <td>${u.listings}</td>
+      <td><span class="sp ${u.status==='active'?'sp-active':u.status==='banned'?'sp-banned':u.status==='pending'?'sp-pending':''}">${u.status}</span></td>
+      <td><div class="td-actions">
+        <button class="td-btn" onclick="showToast('👤 User profile opened.')">View</button>
+        ${u.status==='banned'?`<button class="td-btn approve" onclick="showToast('✅ User unbanned.')">Unban</button>`:`<button class="td-btn ban" onclick="showToast('🚫 User banned.')">Ban</button>`}
+        <button class="td-btn warn" onclick="showToast('⚠️ Warning email sent to ${u.name}.')">Warn</button>
+      </div></td>
+    </tr>`).join('');
+}
+
+function filterUsers(q) {
+  const filtered = users.filter(u=>u.name.toLowerCase().includes(q.toLowerCase())||u.id.toLowerCase().includes(q.toLowerCase())||u.phone.includes(q));
+  document.getElementById('userCount').textContent = `Showing ${filtered.length} of ${users.length.toLocaleString()}`;
+  renderUsers(filtered);
+}
+
+function filterUserRole(role) {
+  const filtered = role ? users.filter(u=>u.role===role) : users;
+  renderUsers(filtered);
+}
+
+function renderListings() {
+  const tbody = document.getElementById('listingsTbl');
+  if(!tbody) return;
+  tbody.innerHTML = listings_data.map(l=>`
+    <tr>
+      <td class="td-mono">${l.id}</td>
+      <td class="td-name">${l.title}</td>
+      <td>${l.owner}</td>
+      <td>${l.city}</td>
+      <td>${l.type}</td>
+      <td class="td-price">${l.price}</td>
+      <td class="td-mono">${l.submitted}</td>
+      <td><span class="sp ${l.status==='pending'?'sp-pending':l.status==='review'?'sp-review':'sp-active'}">${l.status}</span></td>
+      <td><div class="td-actions">
+        <button class="td-btn approve" onclick="showToast('✅ Listing #${l.id} approved.')">Approve</button>
+        <button class="td-btn reject" onclick="showToast('❌ Listing #${l.id} rejected.')">Reject</button>
+        <button class="td-btn" onclick="showToast('🔍 Reviewing #${l.id}…')">View</button>
+      </div></td>
+    </tr>`).join('');
+}
+
+function renderFlags() {
+  const container = document.getElementById('flagList');
+  if(!container) return;
+  container.innerHTML = flags_data.map((f,i)=>`
+    <div class="flag-item">
+      <div class="flag-num">${String(i+1).padStart(2,'0')}</div>
+      <div class="flag-body">
+        <div class="flag-title" style="color:var(--${f.severity})">${f.icon} ${f.title}</div>
+        <div class="flag-desc">${f.prop}<br><span style="opacity:0.7">Reported by: ${f.reporter}</span><br>${f.desc}</div>
+        <div class="flag-footer">
+          ${f.actions.map(a=>`<button class="td-btn ${a.includes('Ban')||a.includes('Remove')?'reject':a.includes('Warn')?'warn':a.includes('Dismiss')?'':'approve'}" onclick="showToast('${a==='Dismiss'?'✓ Flag dismissed.':'🔧 Action: '+a+' initiated.'}")">${a}</button>`).join('')}
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function renderAudit() {
+  const tbody = document.getElementById('auditTbl');
+  if(!tbody) return;
+  tbody.innerHTML = audit_data.map(a=>`
+    <tr>
+      <td class="td-mono" style="font-size:10px">${a.time}</td>
+      <td style="color:var(--cyan);font-size:11px">${a.admin}</td>
+      <td><code style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--purple);background:var(--purple-bg);padding:2px 6px;border-radius:4px">${a.action}</code></td>
+      <td style="font-size:11px;color:var(--text-2)">${a.target}</td>
+      <td class="td-mono" style="font-size:10px">${a.ip}</td>
+      <td><span class="sp sp-active" style="font-size:9px">${a.result}</span></td>
+    </tr>`).join('');
+}
+
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id, e) { if(!e||e.target===document.getElementById(id)) document.getElementById(id).classList.remove('open'); }
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 3200);
+}
+
+// Init
+renderPendingListings();
+</script>
+<a href="index.html"></a>
+</body>
+</html>

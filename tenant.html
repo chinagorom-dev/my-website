@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>HouseLink — My Home Search</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --slate-950: #0B1120;
+  --slate-900: #131C30;
+  --slate-800: #1E2D45;
+  --slate-700: #2D4060;
+  --slate-600: #3D5478;
+  --teal-600:  #0D9488;
+  --teal-500:  #14B8A6;
+  --teal-400:  #2DD4BF;
+  --teal-100:  #CCFBF1;
+  --teal-50:   #F0FDFA;
+  --amber:     #F59E0B;
+  --amber-lt:  #FEF3C7;
+  --rose:      #F43F5E;
+  --rose-lt:   #FFF1F2;
+  --cream:     #F8F7F4;
+  --white:     #FFFFFF;
+  --ink:       #111827;
+  --ink-2:     #374151;
+  --ink-3:     #6B7280;
+  --ink-4:     #9CA3AF;
+  --border:    rgba(0,0,0,0.07);
+  --border-m:  rgba(0,0,0,0.12);
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.07);
+  --shadow:    0 4px 18px rgba(0,0,0,0.09);
+  --shadow-lg: 0 16px 48px rgba(0,0,0,0.13);
+  --sidebar:   230px;
+  --r:         12px;
+  --r-sm:      8px;
+  --r-lg:      18px;
+}
+
+@keyframes fadeUp   { from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:translateY(0)} }
+@keyframes slideIn  { from{opacity:0;transform:translateX(18px)} to{opacity:1;transform:translateX(0)} }
+@keyframes pop      { 0%{transform:scale(0.85);opacity:0} 70%{transform:scale(1.05)} 100%{transform:scale(1);opacity:1} }
+@keyframes shimmer  { 0%{background-position:-400px 0} 100%{background-position:400px 0} }
+@keyframes heartPop { 0%{transform:scale(1)} 50%{transform:scale(1.4)} 100%{transform:scale(1)} }
+@keyframes spin     { to{transform:rotate(360deg)} }
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ── SIDEBAR ── */
+.sidebar {
+  width: var(--sidebar); flex-shrink: 0;
+  background: var(--slate-950);
+  display: flex; flex-direction: column;
+  position: fixed; top:0; left:0; bottom:0;
+  z-index: 50; overflow-y: auto;
+}
+.sb-logo {
+  padding: 22px 18px;
+  display: flex; align-items: center; gap: 10px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  text-decoration: none; cursor: pointer;
+}
+.sb-logo-mark {
+  width: 33px; height: 33px;
+  background: var(--teal-600); border-radius: 9px;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.sb-logo-mark svg { width: 18px; height: 18px; fill: white; }
+.sb-wordmark {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px; font-weight: 600; color: white;
+}
+.sb-wordmark em { color: var(--teal-400); font-style: italic; }
+
+.sb-user {
+  padding: 14px 18px;
+  display: flex; align-items: center; gap: 10px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.sb-avatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--teal-600), var(--slate-700));
+  color: white; font-size: 13px; font-weight: 600;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.sb-uname { font-size: 13px; font-weight: 500; color: white; line-height: 1.3; }
+.sb-tag {
+  font-size: 10px; padding: 2px 7px; border-radius: 4px;
+  background: rgba(13,148,136,0.2); color: var(--teal-400);
+  font-weight: 500; letter-spacing: 0.4px; display: inline-block; margin-top: 2px;
+}
+
+.sb-nav { flex: 1; padding: 10px 0; }
+.sb-section {
+  font-size: 10px; font-weight: 500; letter-spacing: 1.2px; text-transform: uppercase;
+  color: rgba(255,255,255,0.25); padding: 12px 18px 6px;
+}
+.sb-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 18px; font-size: 13px; color: rgba(255,255,255,0.5);
+  cursor: pointer; transition: all 0.15s;
+  border-left: 3px solid transparent;
+}
+.sb-item:hover { color: white; background: rgba(255,255,255,0.04); }
+.sb-item.active { color: white; background: rgba(13,148,136,0.12); border-left-color: var(--teal-500); }
+.sb-item svg { width: 15px; height: 15px; flex-shrink: 0; opacity: 0.7; }
+.sb-item.active svg { opacity: 1; }
+.sb-badge {
+  margin-left: auto; background: var(--teal-600); color: white;
+  font-size: 10px; font-weight: 600; padding: 2px 7px;
+  border-radius: 10px; min-width: 20px; text-align: center;
+}
+.sb-badge.red { background: var(--rose); }
+
+.sb-bottom { padding: 14px 18px; border-top: 1px solid rgba(255,255,255,0.06); }
+.sb-logout {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 13px; color: rgba(255,255,255,0.35);
+  cursor: pointer; transition: color 0.15s; padding: 7px 0;
+}
+.sb-logout:hover { color: rgba(255,255,255,0.65); }
+.sb-logout svg { width: 14px; height: 14px; }
+
+/* ── MAIN ── */
+.main { margin-left: var(--sidebar); flex: 1; display: flex; flex-direction: column; min-height: 100vh; }
+
+/* TOPBAR */
+.topbar {
+  background: var(--white); border-bottom: 1px solid var(--border);
+  padding: 0 28px; height: 58px;
+  display: flex; align-items: center; justify-content: space-between;
+  position: sticky; top: 0; z-index: 40;
+}
+.topbar-title { font-size: 14px; font-weight: 500; color: var(--ink); }
+.topbar-right { display: flex; align-items: center; gap: 10px; }
+.tb-search {
+  display: flex; align-items: center; gap: 7px;
+  background: var(--cream); border: 1px solid var(--border-m);
+  border-radius: var(--r-sm); padding: 7px 12px; min-width: 200px;
+}
+.tb-search input { border: none; outline: none; background: transparent; font-size: 13px; color: var(--ink); font-family: 'Plus Jakarta Sans', sans-serif; width: 100%; }
+.tb-search input::placeholder { color: var(--ink-4); }
+.tb-icon {
+  width: 33px; height: 33px; border-radius: var(--r-sm);
+  border: 1px solid var(--border-m);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 14px; transition: all 0.15s; position: relative;
+}
+.tb-icon:hover { background: var(--cream); }
+.notif-dot { position: absolute; top: 7px; right: 7px; width: 6px; height: 6px; border-radius: 50%; background: var(--rose); border: 1.5px solid var(--white); }
+.btn-search-new {
+  padding: 8px 14px; background: var(--teal-600); color: white;
+  border: none; border-radius: var(--r-sm); font-size: 13px; font-weight: 500;
+  cursor: pointer; font-family: 'Plus Jakarta Sans', sans-serif;
+  transition: all 0.15s; display: flex; align-items: center; gap: 5px;
+}
+.btn-search-new:hover { background: var(--teal-500); }
+
+/* PAGES */
+.content { flex: 1; padding: 26px 28px; }
+.page { display: none; }
+.page.active { display: block; animation: slideIn 0.3s cubic-bezier(0.16,1,0.3,1) both; }
+.page-header { margin-bottom: 22px; }
+.page-header h2 { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 400; margin-bottom: 3px; }
+.page-header p { font-size: 13px; color: var(--ink-3); }
+
+/* CARDS */
+.card { background: var(--white); border: 1px solid var(--border); border-radius: var(--r); overflow: hidden; margin-bottom: 18px; }
+.card-header { padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+.card-title { font-size: 13px; font-weight: 500; }
+.card-action { font-size: 12px; color: var(--teal-600); cursor: pointer; font-weight: 500; }
+.card-body { padding: 18px; }
+
+/* ── DASHBOARD ── */
+.welcome-banner {
+  background: linear-gradient(130deg, var(--slate-900) 0%, var(--slate-800) 60%, var(--slate-700) 100%);
+  border-radius: var(--r-lg); padding: 28px 32px;
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 20px; position: relative; overflow: hidden;
+}
+.welcome-banner::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 80% at 80% 50%, rgba(13,148,136,0.18) 0%, transparent 70%);
+}
+.wb-text { position: relative; z-index: 1; }
+.wb-eyebrow { font-size: 11px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; color: var(--teal-400); margin-bottom: 8px; }
+.wb-title { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 400; color: white; margin-bottom: 6px; line-height: 1.3; }
+.wb-title em { font-style: italic; color: var(--teal-400); }
+.wb-sub { font-size: 13px; color: rgba(255,255,255,0.5); font-weight: 300; }
+.wb-actions { display: flex; gap: 10px; margin-top: 18px; }
+.wb-btn-primary {
+  padding: 9px 18px; background: var(--teal-600); color: white;
+  border: none; border-radius: var(--r-sm); font-size: 13px; font-weight: 500;
+  cursor: pointer; font-family: 'Plus Jakarta Sans', sans-serif; transition: all 0.2s;
+}
+.wb-btn-primary:hover { background: var(--teal-500); }
+.wb-btn-ghost {
+  padding: 9px 18px; background: rgba(255,255,255,0.08); color: white;
+  border: 1px solid rgba(255,255,255,0.15); border-radius: var(--r-sm);
+  font-size: 13px; cursor: pointer; font-family: 'Plus Jakarta Sans', sans-serif; transition: all 0.2s;
+}
+.wb-btn-ghost:hover { background: rgba(255,255,255,0.13); }
+.wb-stat { position: relative; z-index: 1; text-align: right; }
+.wb-stat-val { font-family: 'Playfair Display', serif; font-size: 48px; font-weight: 600; color: white; line-height: 1; }
+.wb-stat-lbl { font-size: 12px; color: rgba(255,255,255,0.45); margin-top: 4px; }
+
+/* METRICS ROW */
+.metrics-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-bottom: 20px; }
+.mc {
+  background: var(--white); border: 1px solid var(--border); border-radius: var(--r);
+  padding: 16px; transition: box-shadow 0.2s;
+}
+.mc:hover { box-shadow: var(--shadow); }
+.mc-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+.mc-icon { width: 34px; height: 34px; border-radius: var(--r-sm); display: flex; align-items: center; justify-content: center; font-size: 15px; }
+.ic-t { background: var(--teal-50); }
+.ic-a { background: var(--amber-lt); }
+.ic-r { background: var(--rose-lt); }
+.ic-s { background: #EFF6FF; }
+.mc-chip { font-size: 11px; padding: 2px 7px; border-radius: 10px; font-weight: 500; }
+.chip-up { background: var(--teal-100); color: #0D7A70; }
+.chip-neu { background: #F3F4F6; color: var(--ink-3); }
+.mc-val { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 600; color: var(--ink); margin-bottom: 2px; }
+.mc-lbl { font-size: 11px; color: var(--ink-4); }
+
+/* PROPERTY CARDS (search & saved) */
+.props-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.prop-card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: var(--r); overflow: hidden;
+  cursor: pointer; transition: all 0.22s cubic-bezier(0.16,1,0.3,1);
+}
+.prop-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: transparent; }
+.prop-img {
+  height: 175px; position: relative;
+  display: flex; align-items: center; justify-content: center; font-size: 52px;
+}
+.pi-1 { background: linear-gradient(135deg, #0B1120, #1D7245); }
+.pi-2 { background: linear-gradient(135deg, #1a1a2e, #16213e); }
+.pi-3 { background: linear-gradient(135deg, #0d2137, #0D9488); }
+.pi-4 { background: linear-gradient(135deg, #1a0a2e, #2D4060); }
+.pi-5 { background: linear-gradient(135deg, #1a2a0d, #2E7D52); }
+.pi-6 { background: linear-gradient(135deg, #2a0d1a, #78184a); }
+.prop-pill {
+  position: absolute; top: 11px; left: 11px;
+  padding: 3px 9px; border-radius: 20px; font-size: 10px; font-weight: 600; letter-spacing: 0.4px;
+}
+.pill-rent { background: rgba(13,148,136,0.85); color: white; }
+.pill-sale { background: rgba(245,158,11,0.9); color: #1a0a00; }
+.pill-new  { background: rgba(244,63,94,0.85); color: white; }
+.prop-fav {
+  position: absolute; top: 11px; right: 11px;
+  width: 30px; height: 30px; background: white; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; cursor: pointer; transition: all 0.2s;
+  border: 1px solid rgba(0,0,0,0.08);
+}
+.prop-fav:hover { transform: scale(1.15); }
+.prop-fav.saved { color: var(--rose); animation: heartPop 0.3s ease; }
+.prop-body { padding: 15px; }
+.prop-price { font-family: 'Playfair Display', serif; font-size: 19px; font-weight: 600; color: var(--teal-600); margin-bottom: 2px; }
+.prop-price span { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; font-weight: 400; color: var(--ink-4); }
+.prop-name { font-size: 13px; font-weight: 500; color: var(--ink); margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.prop-loc { font-size: 11px; color: var(--ink-4); margin-bottom: 12px; display: flex; align-items: center; gap: 3px; }
+.prop-feats { display: flex; gap: 12px; font-size: 11px; color: var(--ink-3); border-top: 1px solid var(--border); padding-top: 11px; }
+.match-bar { height: 3px; background: var(--border); border-radius: 2px; margin: 10px 0 2px; overflow: hidden; }
+.match-fill { height: 100%; border-radius: 2px; background: linear-gradient(90deg, var(--teal-600), var(--teal-400)); }
+.match-label { font-size: 10px; color: var(--teal-600); font-weight: 500; }
+
+/* SEARCH FILTERS */
+.search-bar-row {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 16px 18px;
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr auto;
+  gap: 10px; align-items: end; margin-bottom: 18px;
+}
+.sf-field label { display: block; font-size: 11px; font-weight: 500; color: var(--ink-3); margin-bottom: 5px; }
+.sf-field input, .sf-field select {
+  width: 100%; padding: 9px 12px;
+  border: 1.5px solid var(--border-m); border-radius: var(--r-sm);
+  font-size: 13px; color: var(--ink); font-family: 'Plus Jakarta Sans', sans-serif;
+  outline: none; transition: border-color 0.15s; background: var(--white);
+}
+.sf-field input:focus, .sf-field select:focus { border-color: var(--teal-600); }
+.btn-filter {
+  padding: 9px 18px; background: var(--teal-600); color: white;
+  border: none; border-radius: var(--r-sm); font-size: 13px; font-weight: 500;
+  cursor: pointer; font-family: 'Plus Jakarta Sans', sans-serif;
+  transition: all 0.15s; white-space: nowrap;
+}
+.btn-filter:hover { background: var(--teal-500); }
+.filter-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+.fchip {
+  padding: 5px 13px; border-radius: 20px; font-size: 12px; font-weight: 400;
+  cursor: pointer; border: 1px solid var(--border-m); background: var(--white);
+  color: var(--ink-3); transition: all 0.15s;
+}
+.fchip:hover { border-color: var(--teal-600); color: var(--teal-600); }
+.fchip.on { background: var(--teal-600); color: white; border-color: var(--teal-600); }
+
+/* PROPERTY DETAIL PANEL (slide-in) */
+.detail-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 200;
+  display: none; align-items: flex-start; justify-content: flex-end;
+}
+.detail-overlay.open { display: flex; }
+.detail-panel {
+  width: 440px; height: 100vh; background: var(--white);
+  overflow-y: auto; animation: slideIn 0.35s cubic-bezier(0.16,1,0.3,1);
+  display: flex; flex-direction: column;
+}
+.dp-img {
+  height: 240px; background: linear-gradient(135deg, var(--slate-900), var(--teal-600));
+  display: flex; align-items: center; justify-content: center; font-size: 80px;
+  position: relative; flex-shrink: 0;
+}
+.dp-close {
+  position: absolute; top: 14px; right: 14px;
+  width: 32px; height: 32px; background: rgba(255,255,255,0.9);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 16px; border: none; transition: all 0.15s;
+}
+.dp-close:hover { background: white; transform: scale(1.1); }
+.dp-body { padding: 24px; flex: 1; }
+.dp-price { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 600; color: var(--teal-600); margin-bottom: 2px; }
+.dp-title { font-size: 17px; font-weight: 500; color: var(--ink); margin-bottom: 4px; }
+.dp-loc { font-size: 13px; color: var(--ink-4); margin-bottom: 18px; }
+.dp-feats {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 12px;
+  padding: 16px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-bottom: 18px;
+}
+.dpf { text-align: center; }
+.dpf-val { font-size: 17px; font-weight: 500; color: var(--ink); }
+.dpf-lbl { font-size: 11px; color: var(--ink-4); margin-top: 2px; }
+.dp-desc { font-size: 13px; color: var(--ink-3); line-height: 1.75; margin-bottom: 18px; }
+.dp-amenities { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 20px; }
+.dp-amenity { padding: 4px 10px; background: var(--teal-50); color: var(--teal-600); border-radius: 20px; font-size: 11px; font-weight: 500; }
+.dp-actions { display: flex; gap: 10px; }
+.dp-btn-primary { flex: 1; padding: 12px; background: var(--teal-600); color: white; border: none; border-radius: var(--r-sm); font-size: 14px; font-weight: 500; cursor: pointer; font-family: 'Plus Jakarta Sans', sans-serif; transition: all 0.15s; }
+.dp-btn-primary:hover { background: var(--teal-500); }
+.dp-btn-ghost { flex: 1; padding: 12px; background: transparent; color: var(--ink-2); border: 1.5px solid var(--border-m); border-radius: var(--r-sm); font-size: 14px; cursor: pointer; font-family: 'Plus Jakarta Sans', sans-serif; transition: all 0.15s; }
+.dp-btn-ghost:hover { border-color: var(--teal-600); color: var(--teal-600); }
+
+/* SAVED */
+.empty-saved { text-align: center; padding: 60px 20px; color: var(--ink-4); }
+.empty-saved .es-icon { font-size: 48px; margin-bottom: 12px; }
+.empty-saved .es-title { font-size: 16px; color: var(--ink-3); margin-bottom: 6px; font-weight: 500; }
+.empty-saved .es-sub { font-size: 13px; }
+
+/* MESSAGES */
+.msg-layout { display: grid; grid-template-columns: 280px 1fr; gap: 0; height: 580px; }
+.msg-list { border-right: 1px solid var(--border); overflow-y: auto; }
+.msg-item {
+  padding: 14px 16px; border-bottom: 1px solid var(--border);
+  cursor: pointer; transition: background 0.12s; display: flex; align-items: flex-start; gap: 10px;
+}
+.msg-item:hover { background: var(--cream); }
+.msg-item.active { background: var(--teal-50); border-left: 3px solid var(--teal-600); }
+.msg-av {
+  width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 500; color: white;
+}
+.msg-meta { flex: 1; min-width: 0; }
+.msg-name-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px; }
+.msg-name { font-size: 13px; font-weight: 500; color: var(--ink); }
+.msg-time { font-size: 10px; color: var(--ink-4); }
+.msg-prop { font-size: 10px; color: var(--teal-600); margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.msg-preview { font-size: 12px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.msg-unread-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--teal-500); flex-shrink: 0; margin-top: 5px; }
+
+.msg-thread { display: flex; flex-direction: column; height: 100%; }
+.thread-header { padding: 14px 18px; border-bottom: 1px solid var(--border); background: var(--white); }
+.thread-name { font-size: 14px; font-weight: 500; }
+.thread-prop { font-size: 11px; color: var(--teal-600); margin-top: 2px; }
+.thread-messages { flex: 1; overflow-y: auto; padding: 16px 18px; display: flex; flex-direction: column; gap: 14px; background: var(--cream); }
+.msg-bubble-wrap { display: flex; gap: 8px; }
+.msg-bubble-wrap.mine { flex-direction: row-reverse; }
+.bubble-av { width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 500; color: white; flex-shrink: 0; align-self: flex-end; }
+.bubble {
+  max-width: 70%; padding: 10px 14px; border-radius: 14px;
+  font-size: 13px; line-height: 1.6; color: var(--ink-2);
+}
+.bubble.theirs { background: var(--white); border: 1px solid var(--border); border-bottom-left-radius: 4px; }
+.bubble.mine { background: var(--teal-600); color: white; border-bottom-right-radius: 4px; }
+.bubble-time { font-size: 10px; color: var(--ink-4); margin-top: 4px; text-align: right; }
+.bubble.mine .bubble-time { color: rgba(255,255,255,0.6); }
+
+.thread-input { padding: 12px 16px; border-top: 1px solid var(--border); background: var(--white); display: flex; gap: 10px; align-items: center; }
+.thread-input input { flex: 1; padding: 9px 14px; border: 1.5px solid var(--border-m); border-radius: 20px; font-size: 13px; font-family: 'Plus Jakarta Sans', sans-serif; outline: none; transition: border-color 0.15s; background: var(--cream); }
+.thread-input input:focus { border-color: var(--teal-600); background: var(--white); }
+.thread-send { width: 36px; height: 36px; background: var(--teal-600); color: white; border: none; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.15s; flex-shrink: 0; }
+.thread-send:hover { background: var(--teal-500); transform: scale(1.08); }
+
+/* PREFERENCES (alerts) */
+.alerts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px; }
+.alert-card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 18px; position: relative;
+}
+.alert-card.active-alert { border-color: var(--teal-600); }
+.alert-dot {
+  width: 8px; height: 8px; border-radius: 50%; background: var(--teal-500);
+  position: absolute; top: 18px; right: 18px;
+}
+.alert-type { font-size: 10px; font-weight: 500; letter-spacing: 0.8px; text-transform: uppercase; color: var(--teal-600); margin-bottom: 6px; }
+.alert-title { font-size: 14px; font-weight: 500; color: var(--ink); margin-bottom: 4px; }
+.alert-desc { font-size: 12px; color: var(--ink-3); line-height: 1.6; margin-bottom: 14px; }
+.alert-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.atag { padding: 3px 9px; background: var(--teal-50); color: var(--teal-600); border-radius: 20px; font-size: 11px; font-weight: 500; }
+.alert-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+.alert-matches { font-size: 12px; color: var(--ink-3); }
+.alert-matches strong { color: var(--ink); }
+.btn-alert-edit { font-size: 12px; color: var(--teal-600); cursor: pointer; font-weight: 500; }
+
+/* PREF FORM */
+.pref-form { max-width: 560px; }
+.pf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+.pf-row.full { grid-template-columns: 1fr; }
+.pf-field label { display: block; font-size: 12px; font-weight: 500; color: var(--ink-3); margin-bottom: 5px; }
+.pf-field input, .pf-field select { width: 100%; padding: 9px 12px; border: 1.5px solid var(--border-m); border-radius: var(--r-sm); font-size: 13px; color: var(--ink); font-family: 'Plus Jakarta Sans', sans-serif; outline: none; transition: border-color 0.15s; background: var(--white); }
+.pf-field input:focus, .pf-field select:focus { border-color: var(--teal-600); }
+.pf-label { font-size: 10px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; color: var(--teal-600); margin: 22px 0 12px; display: flex; align-items: center; gap: 8px; }
+.pf-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.toggle-row:last-child { border-bottom: none; }
+.toggle-label { font-size: 13px; color: var(--ink-2); }
+.toggle-sub { font-size: 11px; color: var(--ink-4); margin-top: 2px; }
+.toggle {
+  width: 40px; height: 22px; background: var(--border-m);
+  border-radius: 11px; cursor: pointer; transition: background 0.2s;
+  position: relative; flex-shrink: 0;
+}
+.toggle.on { background: var(--teal-600); }
+.toggle::after {
+  content: ''; position: absolute;
+  width: 16px; height: 16px; background: white;
+  border-radius: 50%; top: 3px; left: 3px;
+  transition: transform 0.2s; box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+.toggle.on::after { transform: translateX(18px); }
+
+/* TOAST */
+.toast {
+  position: fixed; bottom: 22px; right: 22px;
+  background: var(--slate-900); color: white;
+  padding: 11px 18px; border-radius: var(--r-sm);
+  font-size: 13px; box-shadow: var(--shadow-lg);
+  transform: translateY(70px); opacity: 0;
+  transition: all 0.3s cubic-bezier(0.16,1,0.3,1); z-index: 999;
+  display: flex; align-items: center; gap: 8px;
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+
+/* ACTIVITY FEED */
+.act-item { display: flex; align-items: center; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--border); }
+.act-item:last-child { border-bottom: none; }
+.act-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.dot-t { background: var(--teal-500); }
+.dot-a { background: var(--amber); }
+.dot-r { background: var(--rose); }
+.dot-s { background: #60A5FA; }
+.act-txt { flex: 1; font-size: 13px; color: var(--ink-2); }
+.act-time { font-size: 11px; color: var(--ink-4); white-space: nowrap; }
+
+/* TWO COL */
+.two-col { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; margin-bottom: 18px; }
+
+@media(max-width:1100px) { .metrics-row { grid-template-columns: repeat(2,1fr); } .two-col { grid-template-columns: 1fr; } }
+@media(max-width:900px) { .search-bar-row { grid-template-columns: 1fr 1fr; } .msg-layout { grid-template-columns: 1fr; height: auto; } .alerts-grid { grid-template-columns: 1fr; } }
+@media(max-width:768px) {
+  .sidebar { width: 56px; }
+  .sb-wordmark, .sb-uname, .sb-tag, .sb-section, .sb-badge { display: none; }
+  .sb-item { padding: 11px; justify-content: center; } .sb-item svg { margin: 0; }
+  .sb-user, .sb-logo { justify-content: center; }
+  .main { margin-left: 56px; } .content { padding: 16px; } .topbar { padding: 0 14px; }
+  .search-bar-row { grid-template-columns: 1fr; }
+  .welcome-banner { flex-direction: column; gap: 16px; }
+  .detail-panel { width: 100%; }
+}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sb-logo" onclick="window.location.href='houselink-landing.html'">
+    <div class="sb-logo-mark"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></div>
+    <span class="sb-wordmark">House<em>Link</em></span>
+  </div>
+  <div class="sb-user">
+    <div class="sb-avatar">AO</div>
+    <div><div class="sb-uname">Adaeze Okonkwo</div><span class="sb-tag">TENANT</span></div>
+  </div>
+  <nav class="sb-nav">
+    <div class="sb-section">Discover</div>
+    <div class="sb-item active" onclick="nav('home', this)">
+      <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      <span>Overview</span>
+    </div>
+    <div class="sb-item" onclick="nav('search', this)">
+      <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <span>Search Homes</span>
+    </div>
+    <div class="sb-item" onclick="nav('saved', this)">
+      <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      <span>Saved Homes</span>
+      <span class="sb-badge">3</span>
+    </div>
+    <div class="sb-section">Connect</div>
+    <div class="sb-item" onclick="nav('messages', this)">
+      <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span>Messages</span>
+      <span class="sb-badge red">2</span>
+    </div>
+    <div class="sb-section">Settings</div>
+    <div class="sb-item" onclick="nav('alerts', this)">
+      <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      <span>Alerts & Prefs</span>
+    </div>
+    <div class="sb-item">
+      <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      <span>My Profile</span>
+    </div>
+  </nav>
+  <div class="sb-bottom">
+    <div class="sb-logout" onclick="window.location.href='houselink-signin.html'">
+      <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      <span>Sign Out</span>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+  <div class="topbar">
+    <div class="topbar-title" id="topbarTitle">Overview</div>
+    <div class="topbar-right">
+      <div class="tb-search">
+        <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input placeholder="Search properties…" oninput="liveSearch(this.value)"/>
+      </div>
+      <div class="tb-icon">🔔<div class="notif-dot"></div></div>
+      <div class="tb-icon">⚙️</div>
+      <button class="btn-search-new" onclick="nav('search', null)">🔍 Find Homes</button>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- ── OVERVIEW ── -->
+    <div class="page active" id="page-home">
+      <div class="welcome-banner">
+        <div class="wb-text">
+          <div class="wb-eyebrow">Welcome back</div>
+          <div class="wb-title">Hello, <em>Adaeze</em> 👋</div>
+          <div class="wb-sub">You have 3 saved homes and 2 unread messages waiting for you.</div>
+          <div class="wb-actions">
+            <button class="wb-btn-primary" onclick="nav('search', null)">Browse New Listings</button>
+            <button class="wb-btn-ghost" onclick="nav('saved', null)">View Saved Homes</button>
+          </div>
+        </div>
+        <div class="wb-stat">
+          <div class="wb-stat-val">14</div>
+          <div class="wb-stat-lbl">New listings match<br>your criteria today</div>
+        </div>
+      </div>
+
+      <div class="metrics-row">
+        <div class="mc"><div class="mc-top"><div class="mc-icon ic-t">🔍</div><span class="mc-chip chip-up">+6 new</span></div><div class="mc-val">47</div><div class="mc-lbl">Properties Viewed</div></div>
+        <div class="mc"><div class="mc-top"><div class="mc-icon ic-a">❤️</div><span class="mc-chip chip-neu">3 saved</span></div><div class="mc-val">3</div><div class="mc-lbl">Saved Homes</div></div>
+        <div class="mc"><div class="mc-top"><div class="mc-icon ic-r">💬</div><span class="mc-chip chip-up">2 new</span></div><div class="mc-val">5</div><div class="mc-lbl">Active Conversations</div></div>
+        <div class="mc"><div class="mc-top"><div class="mc-icon ic-s">📅</div><span class="mc-chip chip-neu">1 upcoming</span></div><div class="mc-val">2</div><div class="mc-lbl">Visits Scheduled</div></div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-header"><div class="card-title">Recommended For You</div><div class="card-action" onclick="nav('search',null)">See all →</div></div>
+          <div class="card-body" style="padding: 14px;">
+            <div class="props-grid" id="recGrid"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">Recent Activity</div></div>
+          <div class="card-body" style="padding:0 18px;">
+            <div class="act-item"><div class="act-dot dot-t"></div><div class="act-txt">New match: <strong>3-Bed, Ikeja</strong></div><div class="act-time">Now</div></div>
+            <div class="act-item"><div class="act-dot dot-a"></div><div class="act-txt">Message from <strong>Emeka Obi</strong></div><div class="act-time">2h ago</div></div>
+            <div class="act-item"><div class="act-dot dot-s"></div><div class="act-txt">Visit confirmed — <strong>Oniru Apt</strong></div><div class="act-time">Today</div></div>
+            <div class="act-item"><div class="act-dot dot-t"></div><div class="act-txt">14 new listings in <strong>Lagos Island</strong></div><div class="act-time">Yesterday</div></div>
+            <div class="act-item"><div class="act-dot dot-r"></div><div class="act-txt">Price drop: <strong>Lekki Duplex</strong> −₦5M</div><div class="act-time">2 days ago</div></div>
+            <div class="act-item"><div class="act-dot dot-a"></div><div class="act-txt">Alert triggered: <strong>Wuse II</strong> listing</div><div class="act-time">3 days ago</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><div class="card-title">Upcoming Visits</div><div class="card-action" onclick="showToast('📅 Full calendar coming soon!')">View calendar →</div></div>
+        <div class="card-body">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div style="display:flex;gap:14px;align-items:center;padding:12px;background:var(--teal-50);border-radius:var(--r-sm);border:1px solid var(--teal-100);">
+              <div style="text-align:center;min-width:44px;">
+                <div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:600;color:var(--teal-600);">24</div>
+                <div style="font-size:10px;color:var(--teal-600);font-weight:500;">MAR</div>
+              </div>
+              <div>
+                <div style="font-size:13px;font-weight:500;color:var(--ink);">2-Bed Apartment, Oniru</div>
+                <div style="font-size:11px;color:var(--ink-3);">Lagos Island · 10:00 AM</div>
+                <div style="font-size:11px;color:var(--teal-600);margin-top:3px;font-weight:500;">Confirmed ✓</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:14px;align-items:center;padding:12px;background:var(--cream);border-radius:var(--r-sm);border:1px solid var(--border);">
+              <div style="text-align:center;min-width:44px;">
+                <div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:600;color:var(--ink-3);">28</div>
+                <div style="font-size:10px;color:var(--ink-4);font-weight:500;">MAR</div>
+              </div>
+              <div>
+                <div style="font-size:13px;font-weight:500;color:var(--ink);">3-Bed Terrace, Maitama</div>
+                <div style="font-size:11px;color:var(--ink-3);">Abuja · 2:00 PM</div>
+                <div style="font-size:11px;color:var(--amber);margin-top:3px;font-weight:500;">Pending confirmation</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SEARCH ── -->
+    <div class="page" id="page-search">
+      <div class="page-header"><h2>Search Homes</h2><p>Browse all verified listings across Nigeria. Click any property to see full details.</p></div>
+      <div class="search-bar-row">
+        <div class="sf-field"><label>Location</label><input type="text" placeholder="City, area or landmark…" id="searchLoc"/></div>
+        <div class="sf-field"><label>Type</label><select id="searchType"><option value="">All Types</option><option>House</option><option>Apartment</option><option>Land</option><option>Commercial</option></select></div>
+        <div class="sf-field"><label>Purpose</label><select id="searchPurpose"><option value="">Buy or Rent</option><option value="sale">For Sale</option><option value="rent">For Rent</option></select></div>
+        <div class="sf-field"><label>Max Price (₦M)</label><select id="searchPrice"><option value="">Any</option><option value="5">Up to ₦5M/yr</option><option value="50">Up to ₦50M</option><option value="100">Up to ₦100M</option><option value="200">Up to ₦200M</option></select></div>
+        <button class="btn-filter" onclick="runSearch()">Search</button>
+      </div>
+      <div class="filter-chips">
+        <div class="fchip on" onclick="toggleChip(this,'All')">All</div>
+        <div class="fchip" onclick="toggleChip(this,'House')">House</div>
+        <div class="fchip" onclick="toggleChip(this,'Apartment')">Apartment</div>
+        <div class="fchip" onclick="toggleChip(this,'Land')">Land</div>
+        <div class="fchip" onclick="toggleChip(this,'3+ Beds')">3+ Beds</div>
+        <div class="fchip" onclick="toggleChip(this,'Pet Friendly')">Pet Friendly</div>
+        <div class="fchip" onclick="toggleChip(this,'Pool')">Pool</div>
+        <div class="fchip" onclick="toggleChip(this,'Generator')">Generator</div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <div style="font-size:13px;color:var(--ink-3);" id="searchCount">Showing 6 properties</div>
+        <select style="font-size:12px;border:1px solid var(--border-m);border-radius:var(--r-sm);padding:6px 10px;background:var(--white);color:var(--ink-3);font-family:'Plus Jakarta Sans',sans-serif;outline:none;">
+          <option>Newest First</option><option>Price: Low–High</option><option>Price: High–Low</option><option>Best Match</option>
+        </select>
+      </div>
+      <div class="props-grid" id="searchGrid"></div>
+    </div>
+
+    <!-- ── SAVED ── -->
+    <div class="page" id="page-saved">
+      <div class="page-header"><h2>Saved Homes</h2><p>Properties you've hearted. Compare and shortlist your favourites.</p></div>
+      <div class="props-grid" id="savedGrid"></div>
+    </div>
+
+    <!-- ── MESSAGES ── -->
+    <div class="page" id="page-messages">
+      <div class="page-header"><h2>Messages</h2><p>Your conversations with landlords and property owners.</p></div>
+      <div class="card" style="padding:0;">
+        <div class="msg-layout">
+          <div class="msg-list" id="msgList"></div>
+          <div class="msg-thread" id="msgThread">
+            <div class="thread-header">
+              <div class="thread-name" id="threadName">Emeka Obi (Landlord)</div>
+              <div class="thread-prop" id="threadProp">Re: 2-Bed Apartment, Oniru Estate</div>
+            </div>
+            <div class="thread-messages" id="threadMsgs"></div>
+            <div class="thread-input">
+              <input type="text" id="msgInput" placeholder="Type a message…" onkeydown="if(event.key==='Enter')sendMsg()"/>
+              <button class="thread-send" onclick="sendMsg()">
+                <svg width="14" height="14" fill="none" stroke="white" stroke-width="2.5" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── ALERTS & PREFERENCES ── -->
+    <div class="page" id="page-alerts">
+      <div class="page-header"><h2>Alerts & Preferences</h2><p>Customise your search criteria and notification settings.</p></div>
+
+      <div style="font-size:13px;font-weight:500;color:var(--ink);margin-bottom:14px;">My Search Alerts</div>
+      <div class="alerts-grid">
+        <div class="alert-card active-alert">
+          <div class="alert-dot"></div>
+          <div class="alert-type">Active Alert</div>
+          <div class="alert-title">Lagos Rental Search</div>
+          <div class="alert-desc">3-bed apartments in Lagos Island and Lekki up to ₦3.5M/yr.</div>
+          <div class="alert-tags"><span class="atag">Lagos Island</span><span class="atag">Lekki</span><span class="atag">3 Beds</span><span class="atag">Rent</span></div>
+          <div class="alert-footer"><span class="alert-matches"><strong>14</strong> new matches today</span><span class="btn-alert-edit" onclick="showToast('✏️ Alert editor coming soon!')">Edit →</span></div>
+        </div>
+        <div class="alert-card active-alert">
+          <div class="alert-dot"></div>
+          <div class="alert-type">Active Alert</div>
+          <div class="alert-title">Abuja Buy Search</div>
+          <div class="alert-desc">3–4 bedroom houses in Maitama, Wuse II or Asokoro up to ₦60M.</div>
+          <div class="alert-tags"><span class="atag">Maitama</span><span class="atag">Wuse II</span><span class="atag">For Sale</span></div>
+          <div class="alert-footer"><span class="alert-matches"><strong>6</strong> new matches today</span><span class="btn-alert-edit" onclick="showToast('✏️ Alert editor coming soon!')">Edit →</span></div>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+        <div style="font-size:13px;font-weight:500;color:var(--ink);">Add New Alert</div>
+      </div>
+      <div class="card" style="padding:20px;">
+        <div class="pref-form">
+          <div class="pf-row">
+            <div class="pf-field"><label>Alert Name</label><input type="text" placeholder="e.g. Lagos Island Rentals"/></div>
+            <div class="pf-field"><label>Property Purpose</label><select><option>For Rent</option><option>For Sale</option></select></div>
+          </div>
+          <div class="pf-row">
+            <div class="pf-field"><label>State</label><select><option>Lagos</option><option>Abuja FCT</option><option>Rivers</option><option>Oyo</option></select></div>
+            <div class="pf-field"><label>Area / Neighbourhood</label><input type="text" placeholder="e.g. Victoria Island"/></div>
+          </div>
+          <div class="pf-row">
+            <div class="pf-field"><label>Min Bedrooms</label><select><option>Any</option><option>1</option><option>2</option><option>3</option><option>4+</option></select></div>
+            <div class="pf-field"><label>Max Price (₦)</label><input type="number" placeholder="e.g. 3500000"/></div>
+          </div>
+          <button style="padding:10px 22px;background:var(--teal-600);color:white;border:none;border-radius:var(--r-sm);font-size:13px;font-weight:500;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:all 0.15s;margin-top:6px;" onmouseover="this.style.background='var(--teal-500)'" onmouseout="this.style.background='var(--teal-600)'" onclick="showToast('🔔 New alert saved! We\'ll notify you of matches.')">Save Alert</button>
+        </div>
+
+        <div class="pf-label">Notification Settings</div>
+        <div class="toggle-row">
+          <div><div class="toggle-label">Email Alerts</div><div class="toggle-sub">Get new matches sent to adaeze@email.com</div></div>
+          <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+        </div>
+        <div class="toggle-row">
+          <div><div class="toggle-label">SMS Alerts</div><div class="toggle-sub">Instant text when hot listings drop</div></div>
+          <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+        </div>
+        <div class="toggle-row">
+          <div><div class="toggle-label">Price Drop Alerts</div><div class="toggle-sub">Notify me when saved homes drop in price</div></div>
+          <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+        </div>
+        <div class="toggle-row">
+          <div><div class="toggle-label">New Listing Digest</div><div class="toggle-sub">Daily summary of new matching properties</div></div>
+          <div class="toggle" onclick="this.classList.toggle('on')"></div>
+        </div>
+        <div class="toggle-row">
+          <div><div class="toggle-label">Message Notifications</div><div class="toggle-sub">Push notifications for landlord replies</div></div>
+          <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<!-- PROPERTY DETAIL PANEL -->
+<div class="detail-overlay" id="detailOverlay" onclick="closeDetailOutside(event)">
+  <div class="detail-panel" id="detailPanel">
+    <div class="dp-img" id="dpEmoji">
+      <button class="dp-close" onclick="closeDetail()">✕</button>
+    </div>
+    <div class="dp-body">
+      <div class="dp-price" id="dpPrice"></div>
+      <div class="dp-title" id="dpTitle"></div>
+      <div class="dp-loc" id="dpLoc"></div>
+      <div class="dp-feats">
+        <div class="dpf"><div class="dpf-val" id="dpBeds"></div><div class="dpf-lbl">Bedrooms</div></div>
+        <div class="dpf"><div class="dpf-val" id="dpBaths"></div><div class="dpf-lbl">Bathrooms</div></div>
+        <div class="dpf"><div class="dpf-val" id="dpSize"></div><div class="dpf-lbl">sqm</div></div>
+      </div>
+      <div class="dp-desc" id="dpDesc"></div>
+      <div class="dp-amenities" id="dpAmenities"></div>
+      <div class="dp-actions">
+        <button class="dp-btn-ghost" onclick="toggleSaveFromDetail()">❤️ Save Home</button>
+        <button class="dp-btn-primary" onclick="showToast('📅 Visit request sent to the landlord!');closeDetail()">Request Visit</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const listings = [
+  {id:0,emoji:'🏢',piClass:'pi-1',title:'Modern 3-Bed Apartment, City View',loc:'Victoria Island, Lagos',price:'₦4,500,000',suffix:'/yr',purpose:'rent',type:'Apartment',beds:3,baths:2,size:140,match:96,saved:true,desc:'Tastefully furnished apartment on the 7th floor with panoramic views of the Lagos lagoon. Features a gym, 24/7 power supply, and covered parking. Walking distance to Eko Atlantic.',amenities:['24/7 Generator','CCTV Security','Gym','Parking Space','Air Conditioning','Fitted Kitchen']},
+  {id:1,emoji:'🏠',piClass:'pi-2',title:'3-Bed Terrace, Maitama',loc:'Maitama, Abuja',price:'₦3,200,000',suffix:'/yr',purpose:'rent',type:'House',beds:3,baths:2,size:110,match:89,saved:true,desc:'Cozy and modern terrace house in one of Abuja\'s most sought-after neighbourhoods. Gated estate, close to embassies, top schools, and the city centre.',amenities:['Gate House','Boys Quarters','Borehole Water','Air Conditioning','Parking Space']},
+  {id:2,emoji:'🏡',piClass:'pi-3',title:'Luxury 5-Bed Duplex with Pool',loc:'Lekki Phase 1, Lagos',price:'₦180,000,000',suffix:'',purpose:'sale',type:'House',beds:5,baths:4,size:420,match:74,saved:false,desc:'Stunning luxury duplex finished to the highest standards. Features a private swimming pool, smart home automation, standby generator, and borehole. Located in a secured estate.',amenities:['Swimming Pool','24/7 Generator','CCTV Security','Fitted Kitchen','Boys Quarters','Solar Power']},
+  {id:3,emoji:'🏘️',piClass:'pi-4',title:'2-Bed Apartment, Oniru Estate',loc:'Lagos Island, Lagos',price:'₦2,800,000',suffix:'/yr',purpose:'rent',type:'Apartment',beds:2,baths:2,size:95,match:82,saved:true,desc:'Well-maintained apartment in the serene Oniru Estate. The compound is quiet and secure with 24/7 security, a lovely garden, and easy access to the Lekki-Epe expressway.',amenities:['Gate House','Parking Space','Generator','Borehole Water']},
+  {id:4,emoji:'🏠',piClass:'pi-5',title:'4-Bed Detached House, GRA',loc:'GRA Phase 2, Port Harcourt',price:'₦65,000,000',suffix:'',purpose:'sale',type:'House',beds:4,baths:3,size:280,match:61,saved:false,desc:'Well-maintained detached house on a quiet street in GRA. Features spacious rooms, a large compound with garden, separate boys quarters, and a double garage.',amenities:['Boys Quarters','Garden','Parking Space','Borehole Water','Gate House']},
+  {id:5,emoji:'🏢',piClass:'pi-6',title:'Studio Apartment, Allen Ave',loc:'Ikeja, Lagos',price:'₦1,200,000',suffix:'/yr',purpose:'rent',type:'Apartment',beds:1,baths:1,size:45,match:55,saved:false,desc:'Compact, smartly-finished studio apartment on the 3rd floor of a modern building on Allen Avenue, Ikeja. Ideal for young professionals. Self-contained with constant power.',amenities:['Air Conditioning','24/7 Generator','Security','Parking']},
+];
+
+let savedIds = new Set(listings.filter(l=>l.saved).map(l=>l.id));
+let currentDetailId = null;
+const pageLabels = {home:'Overview',search:'Search Homes',saved:'Saved Homes',messages:'Messages',alerts:'Alerts & Preferences'};
+
+/* ── NAVIGATION ── */
+function nav(name, el) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  document.querySelectorAll('.sb-item').forEach(i=>i.classList.remove('active'));
+  if(el) el.classList.add('active');
+  document.getElementById('topbarTitle').textContent = pageLabels[name]||name;
+  if(name==='search') renderSearch(listings);
+  if(name==='saved') renderSaved();
+  if(name==='home') renderRec();
+  if(name==='messages') renderMessages();
+}
+
+/* ── RENDER HELPERS ── */
+function propCardHTML(l, showMatch=false) {
+  const isSaved = savedIds.has(l.id);
+  return `
+    <div class="prop-card" onclick="openDetail(${l.id})">
+      <div class="prop-img ${l.piClass}">
+        ${l.emoji}
+        <div class="prop-pill ${l.purpose==='rent'?'pill-rent':'pill-sale'}">${l.purpose==='rent'?'For Rent':'For Sale'}</div>
+        <div class="prop-fav ${isSaved?'saved':''}" onclick="toggleSave(event,${l.id})" title="${isSaved?'Unsave':'Save'}">${isSaved?'❤️':'🤍'}</div>
+      </div>
+      <div class="prop-body">
+        <div class="prop-price">${l.price}<span>${l.suffix}</span></div>
+        <div class="prop-name">${l.title}</div>
+        <div class="prop-loc">📍 ${l.loc}</div>
+        ${showMatch?`<div class="match-bar"><div class="match-fill" style="width:${l.match}%"></div></div><div class="match-label">${l.match}% match to your criteria</div>`:''}
+        <div class="prop-feats">
+          ${l.beds>0?`<span>🛏 ${l.beds} Bed${l.beds>1?'s':''}</span>`:''}
+          ${l.baths>0?`<span>🛁 ${l.baths} Bath${l.baths>1?'s':''}</span>`:''}
+          <span>📐 ${l.size} sqm</span>
+        </div>
+      </div>
+    </div>`;
+}
+
+function renderRec() {
+  const top = [...listings].sort((a,b)=>b.match-a.match).slice(0,3);
+  document.getElementById('recGrid').innerHTML = top.map(l=>propCardHTML(l,true)).join('');
+}
+
+function renderSearch(data) {
+  document.getElementById('searchCount').textContent = `Showing ${data.length} propert${data.length===1?'y':'ies'}`;
+  document.getElementById('searchGrid').innerHTML = data.map(l=>propCardHTML(l,true)).join('');
+}
+
+function renderSaved() {
+  const saved = listings.filter(l=>savedIds.has(l.id));
+  const grid = document.getElementById('savedGrid');
+  if(saved.length===0) {
+    grid.innerHTML=`<div class="empty-saved" style="grid-column:1/-1"><div class="es-icon">🏠</div><div class="es-title">No saved homes yet</div><div class="es-sub">Heart a property while browsing to save it here.</div><br><button onclick="nav('search',null)" style="padding:9px 18px;background:var(--teal-600);color:white;border:none;border-radius:var(--r-sm);font-size:13px;font-weight:500;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;">Browse Listings</button></div>`;
+  } else {
+    grid.innerHTML = saved.map(l=>propCardHTML(l,false)).join('');
+  }
+}
+
+/* ── SAVE TOGGLE ── */
+function toggleSave(e, id) {
+  e.stopPropagation();
+  if(savedIds.has(id)) { savedIds.delete(id); showToast('🤍 Removed from saved homes'); }
+  else { savedIds.add(id); showToast('❤️ Saved to your homes!'); }
+  listings.find(l=>l.id===id).saved = savedIds.has(id);
+  updateSaveBadge();
+  // re-render current view
+  const active = document.querySelector('.page.active');
+  if(active.id==='page-search') renderSearch(listings);
+  if(active.id==='page-saved') renderSaved();
+  if(active.id==='page-home') renderRec();
+}
+
+function toggleSaveFromDetail() {
+  if(currentDetailId!==null) toggleSave({stopPropagation:()=>{}}, currentDetailId);
+}
+
+function updateSaveBadge() {
+  document.querySelector('.sb-badge:not(.red)').textContent = savedIds.size;
+}
+
+/* ── DETAIL PANEL ── */
+function openDetail(id) {
+  const l = listings[id];
+  currentDetailId = id;
+  const dp = document.getElementById('detailPanel');
+  document.getElementById('dpEmoji').style.background = '';
+  document.getElementById('dpEmoji').innerHTML = `<button class="dp-close" onclick="closeDetail()">✕</button><span style="font-size:80px">${l.emoji}</span>`;
+  document.getElementById('dpPrice').textContent = l.price + (l.suffix?' '+l.suffix:'');
+  document.getElementById('dpTitle').textContent = l.title;
+  document.getElementById('dpLoc').textContent = '📍 '+l.loc;
+  document.getElementById('dpBeds').textContent = l.beds>0?l.beds:'—';
+  document.getElementById('dpBaths').textContent = l.baths>0?l.baths:'—';
+  document.getElementById('dpSize').textContent = l.size;
+  document.getElementById('dpDesc').textContent = l.desc;
+  document.getElementById('dpAmenities').innerHTML = l.amenities.map(a=>`<span class="dp-amenity">${a}</span>`).join('');
+  document.getElementById('detailOverlay').classList.add('open');
+}
+function closeDetail() { document.getElementById('detailOverlay').classList.remove('open'); currentDetailId=null; }
+function closeDetailOutside(e) { if(e.target===document.getElementById('detailOverlay')) closeDetail(); }
+
+/* ── SEARCH ── */
+function runSearch() {
+  let data = [...listings];
+  const loc = document.getElementById('searchLoc').value.toLowerCase();
+  const type = document.getElementById('searchType').value;
+  const purpose = document.getElementById('searchPurpose').value;
+  if(loc) data = data.filter(l=>l.loc.toLowerCase().includes(loc)||l.title.toLowerCase().includes(loc));
+  if(type) data = data.filter(l=>l.type===type);
+  if(purpose) data = data.filter(l=>l.purpose===purpose);
+  renderSearch(data);
+}
+
+function liveSearch(q) {
+  const active = document.querySelector('.page.active');
+  if(active.id==='page-search') {
+    const data = q ? listings.filter(l=>l.title.toLowerCase().includes(q.toLowerCase())||l.loc.toLowerCase().includes(q.toLowerCase())) : listings;
+    renderSearch(data);
+  }
+}
+
+let activeChip = 'All';
+function toggleChip(el, val) {
+  document.querySelectorAll('.fchip').forEach(c=>c.classList.remove('on'));
+  el.classList.add('on'); activeChip=val;
+  const data = val==='All' ? listings : listings.filter(l=>l.type===val||(val==='3+ Beds'&&l.beds>=3));
+  renderSearch(data);
+}
+
+/* ── MESSAGES ── */
+const conversations = [
+  {id:0, name:'Emeka Obi', initials:'EO', color:'#0D9488', prop:'Re: 2-Bed Apartment, Oniru Estate', time:'2h ago', unread:true,
+    messages:[
+      {mine:false,text:'Hello Adaeze, thank you for your interest in the Oniru apartment. It is still available.',time:'Mon 10:30'},
+      {mine:true,text:'Great! I would love to schedule a viewing this week if possible.',time:'Mon 10:45'},
+      {mine:false,text:'Of course. Are you available on Wednesday at 10am or Friday at 2pm?',time:'Mon 11:00'},
+      {mine:true,text:'Wednesday 10am works perfectly for me. Please send me the full address.',time:'Mon 11:05'},
+      {mine:false,text:'Wonderful! The address is 14B Oniru Estate Road, Lagos Island. See you then!',time:'Mon 11:10'},
+    ]},
+  {id:1, name:'Chidi Nwosu', initials:'CN', color:'#7C3AED', prop:'Re: 3-Bed Terrace, Maitama Abuja', time:'Yesterday', unread:true,
+    messages:[
+      {mine:false,text:'Hi, I saw your enquiry about the Maitama terrace. Happy to answer any questions.',time:'Sun 14:00'},
+      {mine:true,text:'Is it still available? Also, is there room for negotiation on the rent?',time:'Sun 14:22'},
+      {mine:false,text:'Yes it is available. The price is slightly negotiable for a 2-year commitment.',time:'Sun 15:00'},
+    ]},
+  {id:2, name:'Fatima Hassan', initials:'FH', color:'#B45309', prop:'Re: Luxury Duplex, Lekki Phase 1', time:'2 days ago', unread:false,
+    messages:[
+      {mine:true,text:'Good morning. I am very interested in the Lekki duplex. Is it still on the market?',time:'Fri 09:00'},
+      {mine:false,text:'Good morning Adaeze! Yes it is. Would you like to book a viewing?',time:'Fri 10:00'},
+    ]},
+  {id:3, name:'Babatunde Ojo', initials:'BO', color:'#1E40AF', prop:'Re: Studio Apartment, Allen Ave', time:'3 days ago', unread:false,
+    messages:[
+      {mine:false,text:'Thank you for your enquiry. The studio is still available at ₦1.2M per year.',time:'Thu 12:00'},
+      {mine:true,text:'Great, can you share more photos of the kitchen and bathroom?',time:'Thu 13:00'},
+    ]},
+];
+let activeConvo = 0;
+
+function renderMessages() {
+  const list = document.getElementById('msgList');
+  list.innerHTML = conversations.map((c,i)=>`
+    <div class="msg-item ${i===activeConvo?'active':''}" onclick="openConvo(${i})">
+      <div class="msg-av" style="background:${c.color}">${c.initials}</div>
+      <div class="msg-meta">
+        <div class="msg-name-row">
+          <span class="msg-name">${c.name}</span>
+          <span class="msg-time">${c.time}</span>
+        </div>
+        <div class="msg-prop">${c.prop}</div>
+        <div class="msg-preview">${c.messages[c.messages.length-1].text}</div>
+      </div>
+      ${c.unread?'<div class="msg-unread-dot"></div>':''}
+    </div>`).join('');
+  renderThread(activeConvo);
+}
+
+function openConvo(i) {
+  activeConvo = i;
+  conversations[i].unread = false;
+  const unreadCount = conversations.filter(c=>c.unread).length;
+  document.querySelector('.sb-badge.red').textContent = unreadCount || '';
+  renderMessages();
+}
+
+function renderThread(i) {
+  const c = conversations[i];
+  document.getElementById('threadName').textContent = c.name + ' (Landlord)';
+  document.getElementById('threadProp').textContent = c.prop;
+  const msgs = document.getElementById('threadMsgs');
+  msgs.innerHTML = c.messages.map(m=>`
+    <div class="msg-bubble-wrap ${m.mine?'mine':''}">
+      ${!m.mine?`<div class="bubble-av" style="background:${c.color}">${c.initials}</div>`:''}
+      <div>
+        <div class="bubble ${m.mine?'mine':'theirs'}">${m.text}</div>
+        <div class="bubble-time">${m.time}</div>
+      </div>
+      ${m.mine?`<div class="bubble-av" style="background:linear-gradient(135deg,var(--teal-600),var(--slate-700))">AO</div>`:''}
+    </div>`).join('');
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function sendMsg() {
+  const inp = document.getElementById('msgInput');
+  const text = inp.value.trim();
+  if(!text) return;
+  conversations[activeConvo].messages.push({mine:true,text,time:'Now'});
+  inp.value = '';
+  renderThread(activeConvo);
+  renderMessages();
+  setTimeout(()=>{
+    conversations[activeConvo].messages.push({mine:false,text:'Thanks for your message! I will get back to you shortly.',time:'Now'});
+    renderThread(activeConvo);
+    renderMessages();
+  }, 1800);
+}
+
+/* ── TOAST ── */
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 3200);
+}
+
+// Init
+renderRec();
+renderSearch(listings);
+</script>
+<a href="index.html"></a>
+</body>
+</html>

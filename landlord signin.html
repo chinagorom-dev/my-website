@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>HouseLink — Sign In</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --green-950: #061A0E;
+  --green-900: #0C3320;
+  --green-800: #145230;
+  --green-700: #1D7245;
+  --green-600: #278C55;
+  --green-500: #36A86A;
+  --green-200: #A8DFC0;
+  --green-100: #D4F0E2;
+  --green-50:  #EEF9F4;
+  --gold:      #C9963A;
+  --gold-light:#F5E6C8;
+  --cream:     #FAF8F4;
+  --white:     #FFFFFF;
+  --ink:       #0F1A14;
+  --ink-2:     #2D3B32;
+  --ink-3:     #556B5C;
+  --ink-4:     #8FA494;
+  --border:    rgba(0,0,0,0.08);
+  --border-m:  rgba(0,0,0,0.14);
+  --shadow:    0 4px 24px rgba(0,0,0,0.10);
+  --shadow-lg: 0 16px 48px rgba(0,0,0,0.14);
+  --r: 14px;
+  --r-sm: 8px;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(39,140,85,0.4); }
+  70% { box-shadow: 0 0 0 12px rgba(39,140,85,0); }
+  100% { box-shadow: 0 0 0 0 rgba(39,140,85,0); }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(6px); }
+}
+@keyframes checkPop {
+  0% { transform: scale(0); opacity: 0; }
+  60% { transform: scale(1.2); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+/* LEFT PANEL */
+.left-panel {
+  background: var(--green-950);
+  position: relative;
+  display: flex; flex-direction: column;
+  justify-content: space-between;
+  padding: 40px;
+  overflow: hidden;
+  min-height: 100vh;
+}
+.lp-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 70% 50% at 20% 30%, rgba(39,140,85,0.25) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 70% at 80% 80%, rgba(12,51,32,0.5) 0%, transparent 60%);
+}
+.lp-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.lp-orb {
+  position: absolute; border-radius: 50%; pointer-events: none; filter: blur(50px);
+}
+.lp-orb-1 { width: 300px; height: 300px; background: rgba(39,140,85,0.2); top: -60px; right: -60px; animation: float 8s ease-in-out infinite; }
+.lp-orb-2 { width: 200px; height: 200px; background: rgba(201,150,58,0.12); bottom: 80px; left: -40px; animation: float 10s ease-in-out infinite 2s; }
+
+.lp-top { position: relative; z-index: 2; }
+.lp-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.lp-logo-mark {
+  width: 36px; height: 36px;
+  background: var(--green-700); border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+}
+.lp-logo-mark svg { width: 20px; height: 20px; fill: white; }
+.lp-wordmark {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px; font-weight: 600; color: white;
+}
+.lp-wordmark em { color: var(--gold); font-style: italic; }
+
+.lp-mid {
+  position: relative; z-index: 2;
+  animation: fadeIn 0.8s 0.2s both;
+}
+.lp-eyebrow {
+  font-size: 11px; font-weight: 500;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--green-200); margin-bottom: 20px;
+  display: flex; align-items: center; gap: 8px;
+}
+.lp-eyebrow::before { content: ''; width: 24px; height: 1px; background: var(--green-500); }
+.lp-headline {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 300; line-height: 1.15;
+  color: white; margin-bottom: 20px;
+}
+.lp-headline em { font-style: italic; color: var(--gold); }
+.lp-sub {
+  font-size: 14px; font-weight: 300;
+  color: rgba(255,255,255,0.5); line-height: 1.75;
+  max-width: 340px; margin-bottom: 40px;
+}
+.lp-stats {
+  display: flex; gap: 32px;
+}
+.lp-stat-val {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px; font-weight: 600; color: white; line-height: 1;
+}
+.lp-stat-lbl { font-size: 11px; color: rgba(255,255,255,0.4); margin-top: 4px; }
+
+.lp-bottom {
+  position: relative; z-index: 2;
+}
+.testimonial-card {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--r);
+  padding: 20px 24px;
+  backdrop-filter: blur(10px);
+}
+.t-quote-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 16px; font-style: italic;
+  color: rgba(255,255,255,0.8); line-height: 1.6; margin-bottom: 16px;
+}
+.t-person { display: flex; align-items: center; gap: 10px; }
+.t-avatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--green-700); color: white;
+  font-size: 13px; font-weight: 500;
+  display: flex; align-items: center; justify-content: center;
+}
+.t-name { font-size: 13px; font-weight: 500; color: white; }
+.t-role { font-size: 11px; color: rgba(255,255,255,0.4); }
+.t-stars { margin-left: auto; color: var(--gold); font-size: 12px; letter-spacing: 1px; }
+
+/* RIGHT PANEL */
+.right-panel {
+  display: flex; align-items: center; justify-content: center;
+  padding: 40px;
+  min-height: 100vh;
+  background: var(--cream);
+}
+.signin-box {
+  width: 100%; max-width: 420px;
+  animation: fadeUp 0.6s cubic-bezier(0.16,1,0.3,1) both;
+}
+.signin-back {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 13px; color: var(--ink-3);
+  text-decoration: none;
+  margin-bottom: 40px;
+  transition: color 0.2s;
+  cursor: pointer;
+}
+.signin-back:hover { color: var(--green-700); }
+.signin-back svg { transition: transform 0.2s; }
+.signin-back:hover svg { transform: translateX(-3px); }
+
+.signin-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px; font-weight: 400; color: var(--ink);
+  margin-bottom: 8px; line-height: 1.2;
+}
+.signin-title em { font-style: italic; color: var(--green-700); }
+.signin-sub {
+  font-size: 14px; font-weight: 300; color: var(--ink-3);
+  margin-bottom: 36px; line-height: 1.6;
+}
+
+/* STEPS */
+.step { display: none; }
+.step.active { display: block; animation: fadeUp 0.4s cubic-bezier(0.16,1,0.3,1) both; }
+
+/* ROLE SELECTOR */
+.role-selector { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 28px; }
+.role-card {
+  border: 1.5px solid var(--border-m);
+  border-radius: var(--r);
+  padding: 18px 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: var(--white);
+  text-align: center;
+}
+.role-card:hover { border-color: var(--green-600); }
+.role-card.selected { border-color: var(--green-700); background: var(--green-50); }
+.role-icon { font-size: 28px; margin-bottom: 8px; }
+.role-label { font-size: 14px; font-weight: 500; color: var(--ink); margin-bottom: 2px; }
+.role-desc { font-size: 11px; color: var(--ink-4); }
+
+/* FORM ELEMENTS */
+.field-label {
+  display: block; font-size: 13px; font-weight: 500;
+  color: var(--ink-3); margin-bottom: 8px;
+}
+.phone-input-wrap {
+  display: flex;
+  border: 1.5px solid var(--border-m);
+  border-radius: var(--r-sm);
+  overflow: hidden;
+  background: var(--white);
+  transition: border-color 0.2s;
+  margin-bottom: 20px;
+}
+.phone-input-wrap:focus-within { border-color: var(--green-600); }
+.phone-flag {
+  display: flex; align-items: center; gap: 6px;
+  padding: 0 14px;
+  border-right: 1.5px solid var(--border);
+  font-size: 14px; color: var(--ink-2); white-space: nowrap;
+  background: var(--cream);
+  cursor: pointer; min-width: 80px;
+}
+.phone-input {
+  flex: 1; padding: 13px 14px;
+  border: none; outline: none;
+  font-size: 15px; font-family: 'Outfit', sans-serif;
+  color: var(--ink); background: transparent;
+  letter-spacing: 0.5px;
+}
+.phone-input::placeholder { color: var(--ink-4); font-weight: 300; }
+
+/* OTP BOXES */
+.otp-wrap {
+  display: flex; gap: 10px; margin-bottom: 24px;
+}
+.otp-input {
+  flex: 1;
+  height: 56px;
+  text-align: center;
+  font-size: 22px; font-weight: 500; font-family: 'Outfit', sans-serif;
+  border: 1.5px solid var(--border-m);
+  border-radius: var(--r-sm);
+  outline: none; background: var(--white); color: var(--ink);
+  transition: all 0.2s;
+  caret-color: var(--green-600);
+}
+.otp-input:focus { border-color: var(--green-600); box-shadow: 0 0 0 3px rgba(39,140,85,0.12); }
+.otp-input.filled { border-color: var(--green-500); background: var(--green-50); }
+.otp-input.error { border-color: #DC2626; animation: shake 0.4s ease; }
+
+.otp-hint {
+  font-size: 13px; color: var(--ink-4); margin-bottom: 24px; line-height: 1.6;
+}
+.otp-resend {
+  font-size: 13px; color: var(--ink-3); margin-bottom: 24px;
+}
+.otp-resend span {
+  color: var(--green-700); cursor: pointer; font-weight: 500;
+}
+.otp-resend span:hover { text-decoration: underline; }
+.countdown { color: var(--ink-4); font-variant-numeric: tabular-nums; }
+
+/* BUTTONS */
+.btn-primary {
+  width: 100%; padding: 14px;
+  background: var(--green-800); color: white;
+  border: none; border-radius: var(--r-sm);
+  font-size: 15px; font-weight: 500; cursor: pointer;
+  font-family: 'Outfit', sans-serif;
+  transition: all 0.2s;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  position: relative; overflow: hidden;
+  margin-bottom: 16px;
+}
+.btn-primary:hover { background: var(--green-700); transform: translateY(-1px); }
+.btn-primary:active { transform: translateY(0); }
+.btn-primary:disabled { background: var(--ink-4); cursor: not-allowed; transform: none; }
+.btn-primary .spinner {
+  width: 18px; height: 18px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+  display: none;
+}
+.btn-primary.loading .btn-text { display: none; }
+.btn-primary.loading .spinner { display: block; }
+
+.btn-ghost {
+  width: 100%; padding: 13px;
+  background: transparent;
+  color: var(--ink-2);
+  border: 1.5px solid var(--border-m);
+  border-radius: var(--r-sm);
+  font-size: 14px; font-weight: 400; cursor: pointer;
+  font-family: 'Outfit', sans-serif;
+  transition: all 0.2s; margin-bottom: 16px;
+}
+.btn-ghost:hover { border-color: var(--green-600); color: var(--green-700); }
+
+/* SUCCESS STATE */
+.success-state {
+  text-align: center; padding: 20px 0;
+}
+.success-icon {
+  width: 72px; height: 72px;
+  background: var(--green-50);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 24px;
+  border: 2px solid var(--green-100);
+  animation: pulse-ring 1.5s ease-out;
+}
+.success-icon svg { animation: checkPop 0.5s cubic-bezier(0.34,1.56,0.64,1) both; }
+.success-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px; color: var(--ink); margin-bottom: 8px;
+}
+.success-sub { font-size: 14px; color: var(--ink-3); margin-bottom: 32px; line-height: 1.6; }
+.redirect-bar {
+  height: 3px; background: var(--border); border-radius: 2px; overflow: hidden; margin-bottom: 12px;
+}
+.redirect-fill {
+  height: 100%; background: var(--green-600); border-radius: 2px;
+  animation: fillBar 2s linear forwards;
+}
+@keyframes fillBar { from { width: 0%; } to { width: 100%; } }
+.redirect-text { font-size: 12px; color: var(--ink-4); }
+
+/* DIVIDER */
+.divider {
+  display: flex; align-items: center; gap: 12px;
+  margin: 4px 0 16px; color: var(--ink-4); font-size: 12px;
+}
+.divider::before, .divider::after {
+  content: ''; flex: 1; height: 1px; background: var(--border);
+}
+
+.terms-text {
+  font-size: 11px; color: var(--ink-4); text-align: center; line-height: 1.6;
+}
+.terms-text a { color: var(--green-700); text-decoration: none; }
+
+.step-indicator {
+  display: flex; gap: 6px; margin-bottom: 32px;
+}
+.step-dot {
+  height: 3px; border-radius: 2px;
+  background: var(--border); flex: 1;
+  transition: background 0.3s;
+}
+.step-dot.done { background: var(--green-600); }
+
+/* ERROR MSG */
+.error-msg {
+  display: none;
+  background: #FEF2F2; border: 1px solid #FECACA;
+  border-radius: var(--r-sm); padding: 10px 14px;
+  font-size: 13px; color: #B91C1C;
+  margin-bottom: 16px;
+}
+.error-msg.show { display: block; }
+
+@media (max-width: 768px) {
+  body { grid-template-columns: 1fr; }
+  .left-panel { display: none; }
+  .right-panel { padding: 32px 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- LEFT PANEL -->
+<div class="left-panel">
+  <div class="lp-bg"></div>
+  <div class="lp-grid"></div>
+  <div class="lp-orb lp-orb-1"></div>
+  <div class="lp-orb lp-orb-2"></div>
+
+  <div class="lp-top">
+    <a class="lp-logo" href="landlord.html">
+      <div class="lp-logo-mark">
+        <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      </div>
+      <span class="lp-wordmark">House<em>Link</em></span>
+    </a>
+  </div>
+
+  <div class="lp-mid">
+    <div class="lp-eyebrow">For Landlords & Owners</div>
+    <h2 class="lp-headline">Manage your properties<br>with <em>total clarity</em></h2>
+    <p class="lp-sub">List, track, and close deals from one elegant dashboard. Reach thousands of verified buyers and renters across Nigeria.</p>
+    <div class="lp-stats">
+      <div>
+        <div class="lp-stat-val">₦2.4B+</div>
+        <div class="lp-stat-lbl">Property value listed</div>
+      </div>
+      <div>
+        <div class="lp-stat-val">8,200+</div>
+        <div class="lp-stat-lbl">Deals closed</div>
+      </div>
+      <div>
+        <div class="lp-stat-val">4.9★</div>
+        <div class="lp-stat-lbl">Owner rating</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lp-bottom">
+    <div class="testimonial-card">
+      <div class="t-quote-text">"Listed my Lekki duplex on Monday, closed a deal by Thursday. HouseLink is extraordinary."</div>
+      <div class="t-person">
+        <div class="t-avatar">BM</div>
+        <div>
+          <div class="t-name">Babatunde Mustapha</div>
+          <div class="t-role">Property Owner · Lekki, Lagos</div>
+        </div>
+        <div class="t-stars">★★★★★</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RIGHT PANEL -->
+<div class="right-panel">
+  <div class="signin-box">
+
+    <a class="signin-back" onclick="goBack()">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      Back to HouseLink
+    </a>
+
+    <!-- STEP INDICATORS -->
+    <div class="step-indicator">
+      <div class="step-dot done" id="dot1"></div>
+      <div class="step-dot" id="dot2"></div>
+      <div class="step-dot" id="dot3"></div>
+    </div>
+
+    <!-- STEP 1: Role + Phone -->
+    <div class="step active" id="step1">
+      <h1 class="signin-title">Welcome <em>back</em></h1>
+      <p class="signin-sub">Sign in to manage your listings and connect with buyers across Nigeria.</p>
+
+      <div style="margin-bottom: 20px;">
+        <div class="field-label">I am signing in as a</div>
+        <div class="role-selector">
+          <div class="role-card selected" id="role-landlord" onclick="selectRole('landlord')">
+            <div class="role-icon">🏠</div>
+            <div class="role-label">Landlord / Owner</div>
+            <div class="role-desc">Manage & list properties</div>
+          </div>
+          <div class="role-card" id="role-buyer" onclick="selectRole('buyer')">
+            <div class="role-icon">🔍</div>
+            <div class="role-label">Buyer / Renter</div>
+            <div class="role-desc">Browse & find homes</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="field-label">Phone Number</div>
+      <div class="phone-input-wrap">
+        <div class="phone-flag">🇳🇬 +234</div>
+        <input class="phone-input" type="tel" id="phoneInput" placeholder="080 0000 0000" maxlength="11" oninput="formatPhone(this)"/>
+      </div>
+
+      <div class="error-msg" id="phoneError">Please enter a valid 11-digit Nigerian phone number.</div>
+
+      <button class="btn-primary" onclick="sendOTP()">
+        <span class="btn-text">Send OTP Code →</span>
+        <div class="spinner"></div>
+      </button>
+      <div class="divider">or</div>
+      <button class="btn-ghost" onclick="window.location.href='landlord.html'">Continue as Guest</button>
+      <div class="terms-text">By continuing, you agree to HouseLink's <a href="landlord.html">Terms of Service</a> and <a href="landlord.html">Privacy Policy</a>.</div>
+    </div>
+
+    <!-- STEP 2: OTP -->
+    <div class="step" id="step2">
+      <h1 class="signin-title">Enter your <em>code</em></h1>
+      <p class="signin-sub" id="otpSubtitle">We sent a 4-digit OTP to <strong id="phonePlaceholder"></strong></p>
+
+      <div class="otp-wrap" id="otpWrap">
+        <input class="otp-input" type="tel" maxlength="1" id="otp0" oninput="otpInput(this,0)" onkeydown="otpKeydown(event,0)"/>
+        <input class="otp-input" type="tel" maxlength="1" id="otp1" oninput="otpInput(this,1)" onkeydown="otpKeydown(event,1)"/>
+        <input class="otp-input" type="tel" maxlength="1" id="otp2" oninput="otpInput(this,2)" onkeydown="otpKeydown(event,2)"/>
+        <input class="otp-input" type="tel" maxlength="1" id="otp3" oninput="otpInput(this,3)" onkeydown="otpKeydown(event,3)"/>
+      </div>
+
+      <div class="error-msg" id="otpError">Incorrect OTP. Please try again. (Hint: use 1234)</div>
+
+      <div class="otp-resend">Didn't get a code? <span onclick="resendOTP()">Resend</span> <span class="countdown" id="countdown"></span></div>
+
+      <button class="btn-primary" id="verifyBtn" onclick="verifyOTP()">
+        <span class="btn-text">Verify & Sign In →</span>
+        <div class="spinner"></div>
+      </button>
+      <button class="btn-ghost" onclick="goToStep(1)">← Change phone number</button>
+    </div>
+
+    <!-- STEP 3: Success -->
+    <div class="step" id="step3">
+      <div class="success-state">
+        <div class="success-icon">
+          <svg width="32" height="32" fill="none" stroke="#1D7245" stroke-width="2.5" viewBox="0 0 24 24">
+            <path d="M20 6 9 17l-5-5"/>
+          </svg>
+        </div>
+        <h2 class="success-title">You're in!</h2>
+        <p class="success-sub" id="successMsg">Welcome back. Taking you to your landlord dashboard…</p>
+        <div class="redirect-bar"><div class="redirect-fill"></div></div>
+        <div class="redirect-text">Redirecting in 2 seconds…</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+let selectedRole = 'landlord';
+let phoneNumber = '';
+let countdownTimer = null;
+
+function selectRole(role) {
+  selectedRole = role;
+  document.getElementById('role-landlord').classList.toggle('selected', role === 'landlord');
+  document.getElementById('role-buyer').classList.toggle('selected', role === 'buyer');
+}
+
+function formatPhone(el) {
+  el.value = el.value.replace(/\D/g, '').slice(0, 11);
+}
+
+function goBack() {
+  const s1 = document.getElementById('step1');
+  const s2 = document.getElementById('step2');
+  if (s2.classList.contains('active')) goToStep(1);
+  else window.location.href = 'houselink-landing.html';
+}
+
+function goToStep(n) {
+  document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+  document.getElementById('step' + n).classList.add('active');
+  // Update dots
+  for (let i = 1; i <= 3; i++) {
+    document.getElementById('dot' + i).classList.toggle('done', i <= n);
+  }
+}
+
+function sendOTP() {
+  const phone = document.getElementById('phoneInput').value.replace(/\D/g,'');
+  const errEl = document.getElementById('phoneError');
+  if (phone.length !== 11 || !phone.startsWith('0')) {
+    errEl.classList.add('show');
+    return;
+  }
+  errEl.classList.remove('show');
+  phoneNumber = phone;
+
+  const btn = event.currentTarget;
+  btn.classList.add('loading'); btn.disabled = true;
+
+  setTimeout(() => {
+    btn.classList.remove('loading'); btn.disabled = false;
+    const formatted = phone.replace(/(\d{4})(\d{3})(\d{4})/, '$1 $2 $3');
+    document.getElementById('phonePlaceholder').textContent = '+234 ' + formatted.slice(1);
+    goToStep(2);
+    startCountdown(60);
+    setTimeout(() => document.getElementById('otp0').focus(), 200);
+  }, 1500);
+}
+
+function otpInput(el, idx) {
+  el.value = el.value.replace(/\D/g, '').slice(0, 1);
+  if (el.value) {
+    el.classList.add('filled');
+    if (idx < 3) document.getElementById('otp' + (idx + 1)).focus();
+  } else {
+    el.classList.remove('filled');
+  }
+  document.getElementById('otpError').classList.remove('show');
+  clearOTPError();
+}
+
+function otpKeydown(e, idx) {
+  if (e.key === 'Backspace' && !e.target.value && idx > 0) {
+    document.getElementById('otp' + (idx - 1)).focus();
+  }
+}
+
+function clearOTPError() {
+  for (let i = 0; i < 4; i++) document.getElementById('otp' + i).classList.remove('error');
+}
+
+function getOTPValue() {
+  return [0,1,2,3].map(i => document.getElementById('otp' + i).value).join('');
+}
+
+function verifyOTP() {
+  const code = getOTPValue();
+  const btn = document.getElementById('verifyBtn');
+  const errEl = document.getElementById('otpError');
+
+  if (code.length !== 4) { errEl.classList.add('show'); return; }
+
+  btn.classList.add('loading'); btn.disabled = true;
+
+  setTimeout(() => {
+    btn.classList.remove('loading'); btn.disabled = false;
+    if (code === '1234') {
+      // Success
+      goToStep(3);
+      clearInterval(countdownTimer);
+      if (selectedRole === 'landlord') {
+        setTimeout(() => { window.location.href = 'landlord.html'; }, 2200);
+      } else {
+        setTimeout(() => { window.location.href = 'landlord.html'; }, 2200);
+      }
+    } else {
+      errEl.classList.add('show');
+      for (let i = 0; i < 4; i++) {
+        const inp = document.getElementById('otp' + i);
+        inp.classList.add('error');
+        inp.value = '';
+        inp.classList.remove('filled');
+      }
+      document.getElementById('otp0').focus();
+    }
+  }, 1200);
+}
+
+function startCountdown(sec) {
+  clearInterval(countdownTimer);
+  let s = sec;
+  const el = document.getElementById('countdown');
+  el.textContent = '(' + s + 's)';
+  countdownTimer = setInterval(() => {
+    s--;
+    el.textContent = s > 0 ? '(' + s + 's)' : '';
+    if (s <= 0) clearInterval(countdownTimer);
+  }, 1000);
+}
+
+function resendOTP() {
+  for (let i = 0; i < 4; i++) {
+    const inp = document.getElementById('otp' + i);
+    inp.value = ''; inp.classList.remove('filled','error');
+  }
+  document.getElementById('otpError').classList.remove('show');
+  document.getElementById('otp0').focus();
+  startCountdown(60);
+}
+</script>
+</body>
+</html>
